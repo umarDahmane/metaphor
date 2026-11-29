@@ -1,0 +1,1975 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>آليات إعادة تشكيل الاستعارات في الإبداع الشعري</title>
+
+  <!-- استدعاء خطوط عربية أدبية راقية من Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- استدعاء مكتبة Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- تهيئة الألوان الورقية الدافئة والخطوط والوضع الليلي في Tailwind -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            amiri: ['Amiri', 'Georgia', 'serif'],
+            tajawal: ['Tajawal', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            ivory: {
+              50: '#FDFBF7',
+              100: '#FAF6EE',
+              200: '#F2EBD9',
+              300: '#E6DAC0',
+            },
+            navy: {
+              800: '#1D2D44',
+              900: '#132033',
+              950: '#0B1320',
+            },
+            bronze: {
+              300: '#DFC191',
+              400: '#C99E5C',
+              500: '#A67C42',
+              600: '#8A632F',
+              700: '#6D4C22',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="font-tajawal bg-ivory-50 text-navy-900 dark:bg-navy-950 dark:text-ivory-100 transition-colors duration-300 antialiased overflow-x-hidden selection:bg-bronze-400/30 selection:text-navy-900 dark:selection:text-ivory-50">
+
+  <!-- ==================== شريط التنقل العلوي الثابت ومؤشر التقدم ==================== -->
+  <header class="sticky top-0 z-50 bg-ivory-50/90 dark:bg-navy-950/90 backdrop-blur-md border-b border-ivory-300/80 dark:border-navy-800 transition-colors duration-300">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-18 gap-3">
+        <!-- الشعار والعنوان المختصر -->
+        <a href="#top" class="flex items-center gap-2.5 group focus:outline-none">
+          <span class="w-9 h-9 rounded-xl bg-navy-900 dark:bg-bronze-500 text-ivory-50 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <!-- أيقونة ريشة أدبية -->
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5z"></path>
+              <line x1="16" y1="8" x2="2" y2="22"></line>
+              <line x1="17.5" y1="15" x2="9" y2="15"></line>
+            </svg>
+          </span>
+          <div class="leading-tight">
+            <span class="block font-amiri font-bold text-base sm:text-lg text-navy-900 dark:text-ivory-50">الاستعارة الشعرية</span>
+            <span class="hidden sm:block text-[11px] text-bronze-600 dark:text-bronze-300 font-medium">آليات إعادة التشكيل</span>
+          </div>
+        </a>
+
+        <!-- روابط التنقل للحاسوب -->
+        <nav class="hidden lg:flex items-center gap-1" aria-label="التنقل الرئيسي">
+          <a href="#intro" data-nav="intro" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-navy-800 dark:text-ivory-200 hover:bg-ivory-200/70 dark:hover:bg-navy-800 transition-colors">التمهيد</a>
+          <a href="#patterns" data-nav="patterns" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-navy-800 dark:text-ivory-200 hover:bg-ivory-200/70 dark:hover:bg-navy-800 transition-colors">الأنماط الأربعة</a>
+          <a href="#lab" data-nav="lab" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-navy-800 dark:text-ivory-200 hover:bg-ivory-200/70 dark:hover:bg-navy-800 transition-colors">مختبر التحليل الشعري</a>
+          <a href="#summary" data-nav="summary" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-navy-800 dark:text-ivory-200 hover:bg-ivory-200/70 dark:hover:bg-navy-800 transition-colors">المقارنة الشاملة</a>
+          <a href="#quiz" data-nav="quiz" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-navy-800 dark:text-ivory-200 hover:bg-ivory-200/70 dark:hover:bg-navy-800 transition-colors">اختبار الفهم</a>
+          <a href="#sources" data-nav="sources" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-navy-800 dark:text-ivory-200 hover:bg-ivory-200/70 dark:hover:bg-navy-800 transition-colors">المصادر</a>
+        </nav>
+
+        <!-- أزرار الوضع الليلي وقائمة الجوال -->
+        <div class="flex items-center gap-2">
+          <button id="theme-toggle" type="button" aria-label="تبديل الوضع الليلي والنهاري" class="p-2.5 rounded-xl border border-ivory-300 dark:border-navy-800 bg-white/80 dark:bg-navy-900 text-navy-800 dark:text-bronze-300 hover:border-bronze-400 transition-all shadow-sm">
+            <!-- أيقونة القمر (الوضع النهاري) -->
+            <svg id="icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+            <!-- أيقونة الشمس (الوضع الليلي) -->
+            <svg id="icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+          </button>
+
+          <button id="mobile-menu-btn" type="button" aria-label="فتح قائمة التنقل" aria-expanded="false" class="lg:hidden p-2.5 rounded-xl border border-ivory-300 dark:border-navy-800 bg-white/80 dark:bg-navy-900 text-navy-900 dark:text-ivory-100">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- قائمة الجوال المنسدلة -->
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-ivory-300/70 dark:border-navy-800 bg-ivory-50 dark:bg-navy-950 px-4 py-3 space-y-1 shadow-lg">
+      <a href="#intro" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-ivory-200/70 dark:hover:bg-navy-800">1. التمهيد: من التزيين إلى المعرفة</a>
+      <a href="#patterns" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-ivory-200/70 dark:hover:bg-navy-800">2. أنماط إعادة التشكيل الأربعة</a>
+      <a href="#lab" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-ivory-200/70 dark:hover:bg-navy-800">3. مختبر التحليل الشعري</a>
+      <a href="#summary" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-ivory-200/70 dark:hover:bg-navy-800">4. الخلاصة والمقارنة الشاملة</a>
+      <a href="#quiz" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-ivory-200/70 dark:hover:bg-navy-800">5. اختبار الفهم التفاعلي</a>
+      <a href="#sources" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-sm font-medium hover:bg-ivory-200/70 dark:hover:bg-navy-800">6. المصادر الأساسية</a>
+    </div>
+
+    <!-- شريط مؤشر تقدم القراءة -->
+    <div class="w-full h-1 bg-ivory-200 dark:bg-navy-900 overflow-hidden">
+      <div id="reading-progress" class="h-full bg-gradient-to-l from-bronze-400 via-bronze-500 to-navy-800 dark:from-bronze-300 dark:to-bronze-500 w-0 transition-all duration-150"></div>
+    </div>
+  </header>
+
+  <!-- ==================== الواجهة الافتتاحية (Hero Section) ==================== -->
+  <section id="top" class="relative overflow-hidden border-b border-ivory-300/70 dark:border-navy-800 bg-gradient-to-b from-ivory-100 via-ivory-50 to-ivory-50 dark:from-navy-900 dark:via-navy-950 dark:to-navy-950">
+    <!-- خلفية شبكية ورقية هادئة -->
+    <div class="pointer-events-none absolute inset-0 opacity-40 dark:opacity-15">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="editorial-grid" width="48" height="48" patternUnits="userSpaceOnUse">
+            <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#C99E5C" stroke-width="0.5" stroke-opacity="0.35" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#editorial-grid)" />
+      </svg>
+    </div>
+
+    <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-bronze-400/15 dark:bg-bronze-400/10 border border-bronze-400/40 text-bronze-700 dark:text-bronze-300 text-xs sm:text-sm font-semibold mb-6">
+        <span>اللسانيات المعرفية ونظرية الاستعارة التصورية</span>
+      </div>
+
+      <h1 class="font-amiri font-bold text-3xl sm:text-5xl md:text-6xl text-navy-900 dark:text-ivory-50 leading-snug sm:leading-tight mb-6">
+        آليات إعادة تشكيل الاستعارات<br class="hidden sm:inline" />
+        <span class="text-bronze-600 dark:text-bronze-300">في الإبداع الشعري</span>
+      </h1>
+
+      <p class="max-w-3xl mx-auto text-base sm:text-lg text-navy-800/85 dark:text-ivory-200/85 leading-relaxed mb-8">
+        رحلة معرفية وتطبيقية تفاعلية في كيفية استثمار الشعراء للنسق التصوري اليومي وتحويله إلى طاقة شعرية متجددة عبر أنماط
+        <strong class="text-navy-900 dark:text-ivory-50 font-bold">التوسيع</strong>،
+        <strong class="text-navy-900 dark:text-ivory-50 font-bold">التفصيل</strong>،
+        <strong class="text-navy-900 dark:text-ivory-50 font-bold">مساءلة الاستعارة</strong>،
+        <strong class="text-navy-900 dark:text-ivory-50 font-bold">والتركيب</strong>.
+      </p>
+
+      <!-- أزرار البدء السريع -->
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <a href="#intro" class="px-6 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 dark:bg-bronze-500 dark:hover:bg-bronze-400 text-ivory-50 dark:text-navy-950 font-bold text-sm sm:text-base shadow-md transition-all">
+          ابدأ القراءة المنهجية
+        </a>
+        <a href="#patterns" class="px-6 py-3 rounded-xl bg-white dark:bg-navy-900 hover:bg-ivory-100 dark:hover:bg-navy-800 text-navy-900 dark:text-ivory-100 border border-ivory-300 dark:border-navy-700 font-semibold text-sm sm:text-base shadow-sm transition-all">
+          استكشف الأنماط الأربعة
+        </a>
+        <a href="#lab" class="px-5 py-3 rounded-xl bg-bronze-400/15 hover:bg-bronze-400/25 text-bronze-700 dark:text-bronze-300 border border-bronze-400/35 font-semibold text-sm sm:text-base transition-all">
+          مختبر التحليل الشعري
+        </a>
+      </div>
+
+      <!-- بطاقات ملخص سريعة للدرس -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4 mt-12 text-right">
+        <div class="p-4 rounded-2xl bg-white/85 dark:bg-navy-900/80 border border-ivory-300/80 dark:border-navy-800 shadow-sm">
+          <div class="text-xs font-bold text-bronze-600 dark:text-bronze-300 mb-1">01 · التوسيع</div>
+          <div class="font-amiri font-bold text-lg text-navy-900 dark:text-ivory-50">Extending</div>
+          <p class="text-xs text-navy-800/75 dark:text-ivory-200/75 mt-1">إضافة عنصر تصوري جديد للمجال المصدر</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/85 dark:bg-navy-900/80 border border-ivory-300/80 dark:border-navy-800 shadow-sm">
+          <div class="text-xs font-bold text-bronze-600 dark:text-bronze-300 mb-1">02 · التفصيل</div>
+          <div class="font-amiri font-bold text-lg text-navy-900 dark:text-ivory-50">Elaborating</div>
+          <p class="text-xs text-navy-800/75 dark:text-ivory-200/75 mt-1">ملء خانات المخطط بخصائص غير مألوفة</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/85 dark:bg-navy-900/80 border border-ivory-300/80 dark:border-navy-800 shadow-sm">
+          <div class="text-xs font-bold text-bronze-600 dark:text-bronze-300 mb-1">03 · المساءلة</div>
+          <div class="font-amiri font-bold text-lg text-navy-900 dark:text-ivory-50">Questioning</div>
+          <p class="text-xs text-navy-800/75 dark:text-ivory-200/75 mt-1">الكشف عن حدود الاستعارة وجوانب قصورها</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/85 dark:bg-navy-900/80 border border-ivory-300/80 dark:border-navy-800 shadow-sm">
+          <div class="text-xs font-bold text-bronze-600 dark:text-bronze-300 mb-1">04 · التركيب</div>
+          <div class="font-amiri font-bold text-lg text-navy-900 dark:text-ivory-50">Composing</div>
+          <p class="text-xs text-navy-800/75 dark:text-ivory-200/75 mt-1">تضافر استعارات متعددة في بنية واحدة</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== المحتوى الرئيسي ==================== -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-20 sm:space-y-24">
+
+    <!-- ==================== القسم الأول: التمهيد ==================== -->
+    <section id="intro" class="scroll-mt-24 space-y-10">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-ivory-300 dark:border-navy-800 pb-5">
+        <div>
+          <span class="text-xs font-bold tracking-wide text-bronze-600 dark:text-bronze-300 uppercase">القسم الأول · مدخل الدرس</span>
+          <h2 class="font-amiri font-bold text-3xl sm:text-4xl text-navy-900 dark:text-ivory-50 mt-1">
+            تمهيد: الاستعارة في الأدب من التزيين إلى المعرفة
+          </h2>
+        </div>
+        <span class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-full bg-ivory-200/80 dark:bg-navy-900 text-navy-800 dark:text-ivory-200 w-fit">
+          نظرية الاستعارة التصورية
+        </span>
+      </div>
+
+      <!-- مدخل الدرس ونقطة الانطلاق -->
+      <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-white dark:bg-navy-900 border border-ivory-300/80 dark:border-navy-800 shadow-sm space-y-4 leading-8 text-base sm:text-[17px]">
+          <p class="text-navy-900 dark:text-ivory-100">
+            نتوقف في هذا الدرس عند الطريقة التي نظرت بها <strong>نظرية الاستعارة التصورية</strong> إلى الاستعارة في الأدب: كيف قاربتها، وكيف استثمرتها في دعم أطروحاتها، وكيف فسّرت حضورها الكثيف في النصوص، وما الجديد الذي اقترحته بشأن إبداعيتها.
+          </p>
+          <p class="text-navy-800/90 dark:text-ivory-200/90">
+            نقطة الانطلاق بسيطة. إذا كانت الاستعارة تسري في فكرنا ولغتنا وسلوكنا اليومي، فالأدب، وهو منتَج ذهني يتحقق في اللغة، لا يمكن أن يقف خارج هذا النطاق.
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 p-6 sm:p-8 rounded-2xl bg-navy-900 dark:bg-navy-800/90 text-ivory-50 border border-navy-800 dark:border-bronze-500/30 shadow-md flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute -left-6 -bottom-6 w-32 h-32 rounded-full bg-bronze-400/10 pointer-events-none"></div>
+          <div>
+            <span class="inline-block text-xs font-bold text-bronze-300 mb-2">السؤال المحوري للدرس</span>
+            <h3 class="font-amiri font-bold text-2xl leading-relaxed text-ivory-50">
+              «ما الذي يجعل القصيدة قصيدة؟ وكيف يبني الشعراء إبداعهم انطلاقاً من أدوات تفكيرنا العادية؟»
+            </h3>
+          </div>
+          <p class="text-sm text-ivory-200/80 mt-6 pt-4 border-t border-ivory-100/15">
+            تقلب النظرية المعرفية التصور الكلاسيكي رأساً على عقب، لتجعل النسق التصوري اليومي المعيار الأساسي لفهم الإبداع الشعري.
+          </p>
+        </div>
+      </div>
+
+      <!-- بطاقات تفاعلية لآراء الباحثين -->
+      <div class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h3 class="font-amiri font-bold text-2xl text-navy-900 dark:text-ivory-50">آراء الباحثين في حضور الاستعارة الأدبية</h3>
+          <span class="text-xs text-bronze-600 dark:text-bronze-300 font-medium">انقر على كل بطاقة لاستعراض الرؤية التفصيلية</span>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-4" id="scholars-grid">
+          <!-- فيليز دور -->
+          <button type="button" data-scholar="dor" class="scholar-card text-right p-5 sm:p-6 rounded-2xl border-2 border-bronze-500 bg-white dark:bg-navy-900 shadow-md transition-all focus:outline-none">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-bronze-400/20 text-bronze-700 dark:text-bronze-300">التأثير والتواصل</span>
+              <span class="text-xs font-bold text-navy-800/50 dark:text-ivory-200/50">01</span>
+            </div>
+            <h4 class="font-amiri font-bold text-2xl text-navy-900 dark:text-ivory-50 mb-2">فيليز دور</h4>
+            <p class="text-sm text-navy-800/80 dark:text-ivory-200/80 leading-7">
+              الكتّاب ينقلون أفكارهم ومشاعرهم بالاستعارة ويحرّكون بها عقول القرّاء، والشعراء أقدر الناس على الإفادة من هذه الوسيلة.
+            </p>
+          </button>
+
+          <!-- ماكغراث -->
+          <button type="button" data-scholar="mcgrath" class="scholar-card text-right p-5 sm:p-6 rounded-2xl border border-ivory-300 dark:border-navy-800 bg-white/80 dark:bg-navy-900/70 hover:border-bronze-400 shadow-sm transition-all focus:outline-none">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-ivory-200 dark:bg-navy-800 text-navy-800 dark:text-ivory-200">جوهر الشعر وفرادته</span>
+              <span class="text-xs font-bold text-navy-800/50 dark:text-ivory-200/50">02</span>
+            </div>
+            <h4 class="font-amiri font-bold text-2xl text-navy-900 dark:text-ivory-50 mb-2">ماكغراث</h4>
+            <p class="text-sm text-navy-800/80 dark:text-ivory-200/80 leading-7">
+              أول ما يخطر له جواباً عن سؤال «ما الذي يجعل القصيدة قصيدة؟» هو الاستعارة؛ فبغيابها يصير الشعر كتاباً مفتوحاً بلا غموض وبلا فرادة.
+            </p>
+          </button>
+
+          <!-- سيمينو وستين -->
+          <button type="button" data-scholar="seminosteen" class="scholar-card text-right p-5 sm:p-6 rounded-2xl border border-ivory-300 dark:border-navy-800 bg-white/80 dark:bg-navy-900/70 hover:border-bronze-400 shadow-sm transition-all focus:outline-none">
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-ivory-200 dark:bg-navy-800 text-navy-800 dark:text-ivory-200">الثراء والتأويل</span>
+              <span class="text-xs font-bold text-navy-800/50 dark:text-ivory-200/50">03</span>
+            </div>
+            <h4 class="font-amiri font-bold text-2xl text-navy-900 dark:text-ivory-50 mb-2">سيمينو وستين</h4>
+            <p class="text-sm text-navy-800/80 dark:text-ivory-200/80 leading-7">
+              الاستعارة الأدبية أكثر إبداعاً وجِدّة وثراءً وتعقيداً وأحوج إلى التأويل، وتوسّع مواردنا اللغوية والتصورية وتفتح زوايا جديدة للتجربة.
+            </p>
+          </button>
+        </div>
+
+        <!-- صندوق عرض تفصيلي للباحث المختار -->
+        <div id="scholar-detail" class="p-5 sm:p-6 rounded-2xl bg-ivory-100 dark:bg-navy-900/90 border-r-4 border-bronze-500 text-navy-900 dark:text-ivory-100 leading-8 transition-all">
+          <div class="flex items-center gap-2 mb-1.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-bronze-500"></span>
+            <span id="scholar-detail-title" class="font-amiri font-bold text-xl text-bronze-700 dark:text-bronze-300">فيليز دور — الاستعارة بوصفها محرّكاً للعقول</span>
+          </div>
+          <p id="scholar-detail-text" class="text-sm sm:text-base text-navy-800 dark:text-ivory-200">
+            تقول فيليز دور إن الكتّاب ينقلون أفكارهم ومشاعرهم بالاستعارة ويحرّكون بها عقول القرّاء، وإن الشعراء أقدر الناس على الإفادة من هذه الوسيلة.
+          </p>
+        </div>
+      </div>
+
+      <!-- مقارنة تفاعلية: التصور الكلاسيكي مقابل التصور المعرفي -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-white dark:bg-navy-900 border border-ivory-300 dark:border-navy-800 shadow-sm space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-ivory-200 dark:border-navy-800 pb-4">
+          <div>
+            <span class="text-xs font-bold text-bronze-600 dark:text-bronze-300">تحوّل جذري في النظرة النقدية</span>
+            <h3 class="font-amiri font-bold text-2xl sm:text-3xl text-navy-900 dark:text-ivory-50 mt-0.5">
+              التصور الكلاسيكي مقابل التصور المعرفي
+            </h3>
+          </div>
+          <!-- أزرار التبديل التفاعلي -->
+          <div class="inline-flex p-1 rounded-xl bg-ivory-200/80 dark:bg-navy-950 border border-ivory-300 dark:border-navy-800 self-start sm:self-auto" role="tablist">
+            <button type="button" data-view="both" class="paradigm-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-navy-900 text-ivory-50 dark:bg-bronze-500 dark:text-navy-950 transition-all">مقارنة مزدوجة</button>
+            <button type="button" data-view="classical" class="paradigm-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-navy-800 dark:text-ivory-200 hover:text-navy-900 transition-all">التصور الكلاسيكي</button>
+            <button type="button" data-view="cognitive" class="paradigm-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-navy-800 dark:text-ivory-200 hover:text-navy-900 transition-all">التصور المعرفي</button>
+          </div>
+        </div>
+
+        <div id="paradigm-container" class="grid md:grid-cols-12 gap-6">
+          <!-- التصور الكلاسيكي -->
+          <div id="panel-classical" class="md:col-span-5 p-6 rounded-2xl bg-ivory-100/90 dark:bg-navy-950/70 border border-ivory-300 dark:border-navy-800 space-y-4">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-amber-900/10 dark:bg-amber-400/10 text-amber-800 dark:text-amber-300 flex items-center justify-center font-bold">ق</span>
+              <div>
+                <h4 class="font-amiri font-bold text-xl text-navy-900 dark:text-ivory-50">التصور الكلاسيكي القديم</h4>
+                <span class="text-xs text-navy-800/70 dark:text-ivory-200/60">ما فنّده اللسانيون المعرفيون</span>
+              </div>
+            </div>
+            <ul class="space-y-3 text-sm sm:text-base text-navy-800/90 dark:text-ivory-200/90 leading-7">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 w-2 h-2 rounded-full bg-amber-700 dark:bg-amber-400 shrink-0"></span>
+                <span>حصر وظيفة الاستعارة في <strong>التزيين</strong> والزخرف الأسلوبي فحسب.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 w-2 h-2 rounded-full bg-amber-700 dark:bg-amber-400 shrink-0"></span>
+                <span>اعتبار اللغة الشعرية لغة <strong>استثنائية راقية ونخبوية</strong> ليست في متناول الجميع.</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-2 w-2 h-2 rounded-full bg-amber-700 dark:bg-amber-400 shrink-0"></span>
+                <span>ظلّت الاستعارة حتى <strong>أواخر السبعينيات</strong> تعني «الاستعارة الجديدة» وحدها، فغابت دراسة النسق الضخم للاستعارات الوضعية تماماً عن البحوث المبكرة.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- التصور المعرفي -->
+          <div id="panel-cognitive" class="md:col-span-7 p-6 rounded-2xl bg-gradient-to-br from-navy-900 to-navy-800 dark:from-navy-800 dark:to-navy-950 text-ivory-50 border border-bronze-500/40 space-y-5 shadow-md">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-bronze-400/20 text-bronze-300 flex items-center justify-center font-bold">م</span>
+              <div>
+                <h4 class="font-amiri font-bold text-xl text-ivory-50">التصور المعرفي الحديث</h4>
+                <span class="text-xs text-bronze-300">قلب النظرة الكلاسيكية رأساً على عقب</span>
+              </div>
+            </div>
+
+            <div class="space-y-4 text-sm sm:text-[15px] leading-7 text-ivory-100/95">
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <strong class="text-bronze-300 block mb-1">لايكوف وتورنر (Lakoff &amp; Turner):</strong>
+                كبار الشعراء يستعملون الأدوات نفسها التي نستعملها نحن، والفرق في الموهبة والمهارة المكتسبة بطول الاهتمام والدراسة والممارسة. فالاستعارة حاضرة في كل شيء ومتاحة منذ الطفولة وجزء أصيل من فكرنا العادي ولا بديل عنها في فهم أنفسنا وعالمنا. والشعراء يخاطبوننا لأنهم يفكرون بأدواتنا، وما ينفردون به أنهم ينيرون تجاربنا ويختبرون نتائج معتقداتنا ويتحدّون طرائق تفكيرنا وينتقدون إيديولوجياتنا. لذا فإن فهم الإبداع الشعري يمرّ أولاً بفهم الطرق العادية التي نفكر بها لأنها المعيار الذي نقيس به إبداعية الشعراء.
+              </div>
+
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <strong class="text-bronze-300 block mb-1">كوفيتش (Kövecses):</strong>
+                الفكرة الشائعة بأن الأدب هو المصدر «الحقيقي» للاستعارات صحيحة جزئياً فقط، لأن اللغة اليومية والنسق التصوري العادي يسهمان بقسط وافر في عمل النبوغ الفني. الشعراء يبتكرون استعارات جديدة نحس بها «تقفز» من ثنايا النص لغرابتها أو تواترها غير المعتاد، غير أن الاستعارات البنيوية الأصيلة أقل تواتراً في الأدب من تلك المبنية على نسقنا العادي؛ ومعظم اللغة الشعرية تقوم على استعارات تصورية وضعية.
+              </div>
+
+              <div class="grid sm:grid-cols-2 gap-3">
+                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                  <strong class="text-bronze-300 block mb-1">رايموند غيبس (Raymond Gibbs):</strong>
+                  لغة كبار الشعراء أكثر إبداعاً بوضوح، لكنهم والناس العاديين يستفيدون من الخطاطات المجازية نفسها.
+                </div>
+                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10">
+                  <strong class="text-bronze-300 block mb-1">ملاحظة لايكوف التاريخية:</strong>
+                  مشكلة البحوث المبكرة قبل أواخر السبعينيات أنها غيّبت إسهام النسق الضخم للاستعارات الوضعية تغييباً تاماً، مع أنه نشط باستمرار ويُستعمل إلى أقصى حد في تأويل الاستعارة الجديدة.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== القسم الثاني: أنماط إعادة تشكيل الاستعارة الأربعة ==================== -->
+    <section id="patterns" class="scroll-mt-24 space-y-8">
+      <div class="border-b border-ivory-300 dark:border-navy-800 pb-5 space-y-3">
+        <span class="text-xs font-bold tracking-wide text-bronze-600 dark:text-bronze-300">القسم الثاني · الإطار النظري والتطبيقي (More Than Cool Reason)</span>
+        <h2 class="font-amiri font-bold text-3xl sm:text-4xl text-navy-900 dark:text-ivory-50">
+          أنماط إعادة تشكيل الاستعارة
+        </h2>
+        <p class="text-base sm:text-[17px] text-navy-800/90 dark:text-ivory-200/90 leading-8 max-w-4xl">
+          ينطلق لايكوف وتورنر في كتابهما <em dir="ltr" class="font-serif text-bronze-700 dark:text-bronze-300 not-italic font-semibold">More Than Cool Reason</em> من أطروحة مفادها أن الشعراء لا ينشئون استعاراتهم دائماً من خارج نسق التفكير اليومي؛ فكثير من الصور الشعرية يقوم على استعارات تصورية متعارف عليها، غير أن الشاعر يعيد استخدامها وتشكيلها بطرائق تتجاوز استعمالها المألوف. وقد تكون الاستعارة شائعة في تفكيرنا، لكن طريقة توظيفها، أو إضافة عناصر إليها، أو تركيبها مع استعارات أخرى، هي التي تمنحها طابعها الشعري المتميز. ويرى لايكوف وتورنر أن التفكير الشعري يستثمر آليات التفكير اليومي، لكنه يمدّها ويطوّرها ويركّب بعضها مع بعض وفق أربعة أنماط رئيسية:
+        </p>
+      </div>
+
+      <!-- أزرار التبويب التفاعلية للأنماط الأربعة -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3" role="tablist" aria-label="أنماط إعادة تشكيل الاستعارة">
+        <button type="button" role="tab" aria-selected="true" data-pattern="extending" class="pattern-tab active-tab p-4 rounded-2xl border-2 border-bronze-500 bg-navy-900 text-ivory-50 dark:bg-bronze-500 dark:text-navy-950 text-right shadow-md transition-all">
+          <div class="text-xs opacity-80 font-semibold">النمط الأول</div>
+          <div class="font-amiri font-bold text-xl sm:text-2xl mt-0.5">التوسيع</div>
+          <div class="text-xs opacity-75 font-serif mt-0.5" dir="ltr">Extending</div>
+        </button>
+
+        <button type="button" role="tab" aria-selected="false" data-pattern="elaborating" class="pattern-tab p-4 rounded-2xl border border-ivory-300 dark:border-navy-800 bg-white dark:bg-navy-900 text-navy-900 dark:text-ivory-100 hover:border-bronze-400 text-right shadow-sm transition-all">
+          <div class="text-xs text-bronze-600 dark:text-bronze-300 font-semibold">النمط الثاني</div>
+          <div class="font-amiri font-bold text-xl sm:text-2xl mt-0.5">التفصيل</div>
+          <div class="text-xs opacity-70 font-serif mt-0.5" dir="ltr">Elaborating</div>
+        </button>
+
+        <button type="button" role="tab" aria-selected="false" data-pattern="questioning" class="pattern-tab p-4 rounded-2xl border border-ivory-300 dark:border-navy-800 bg-white dark:bg-navy-900 text-navy-900 dark:text-ivory-100 hover:border-bronze-400 text-right shadow-sm transition-all">
+          <div class="text-xs text-bronze-600 dark:text-bronze-300 font-semibold">النمط الثالث</div>
+          <div class="font-amiri font-bold text-xl sm:text-2xl mt-0.5">مساءلة الاستعارة</div>
+          <div class="text-xs opacity-70 font-serif mt-0.5" dir="ltr">Questioning</div>
+        </button>
+
+        <button type="button" role="tab" aria-selected="false" data-pattern="composing" class="pattern-tab p-4 rounded-2xl border border-ivory-300 dark:border-navy-800 bg-white dark:bg-navy-900 text-navy-900 dark:text-ivory-100 hover:border-bronze-400 text-right shadow-sm transition-all">
+          <div class="text-xs text-bronze-600 dark:text-bronze-300 font-semibold">النمط الرابع</div>
+          <div class="font-amiri font-bold text-xl sm:text-2xl mt-0.5">التركيب</div>
+          <div class="text-xs opacity-70 font-serif mt-0.5" dir="ltr">Composing</div>
+        </button>
+      </div>
+
+      <!-- حاوية محتوى التبويبات -->
+      <div class="rounded-3xl bg-white dark:bg-navy-900 border border-ivory-300 dark:border-navy-800 shadow-sm p-6 sm:p-8 lg:p-10">
+
+        <!-- ========== 1. التوسيع (Extending) ========== -->
+        <article id="panel-extending" class="pattern-panel space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ivory-200 dark:border-navy-800 pb-4">
+            <div>
+              <h3 class="font-amiri font-bold text-2xl sm:text-3xl text-navy-900 dark:text-ivory-50">
+                1. التوسيع <span class="text-bronze-600 dark:text-bronze-300 font-serif text-xl sm:text-2xl" dir="ltr">(Extending)</span>
+              </h3>
+            </div>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-bronze-400/15 text-bronze-700 dark:text-bronze-300 border border-bronze-400/30">
+              إضافة عنصر تصوري جديد للمجال المصدر
+            </span>
+          </div>
+
+          <div class="space-y-4 text-base sm:text-[17px] leading-8 text-navy-800/90 dark:text-ivory-200/90">
+            <p>
+              يقوم <strong>التوسيع</strong> على الانطلاق من استعارة تصورية مألوفة في الاستخدام العادي، ثم إضافة عنصر تصوري جديد إلى المجال المصدر، بحيث تتجاوز الاستعارة حدود العناصر التي اعتدنا ربطها بالمجال الهدف.
+            </p>
+            <p>
+              ولتوضيح ذلك نأخذ الاستعارة التصورية: <strong class="text-navy-900 dark:text-ivory-50">الموت نوم (DEATH IS SLEEP)</strong>. تتيح هذه الاستعارة فهم الموت من خلال بعض خصائص النوم، مثل <em>انعدام النشاط</em>، <em>وتعطل الإدراك</em>، <em>والاستلقاء</em>. غير أن هذه المطابقة لا تشمل جميع خصائص النوم؛ فالنوم قد تصاحبه <strong>الأحلام</strong> مثلاً، ولا يلزم أن نفهم الموت بالطريقة نفسها لمجرد أننا نتصوره نوماً.
+            </p>
+          </div>
+
+          <!-- مخطط تفاعلي لاستعارة الموت نوم -->
+          <div class="p-5 sm:p-6 rounded-2xl bg-ivory-100/90 dark:bg-navy-950/70 border border-ivory-300 dark:border-navy-800 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h4 class="font-bold text-base sm:text-lg text-navy-900 dark:text-ivory-50">مخطط الإسقاط التصوري: الموت نوم (DEATH IS SLEEP)</h4>
+                <p class="text-xs sm:text-sm text-navy-800/70 dark:text-ivory-200/70">اضغط على الزر لإضافة العنصر الجديد وتفعيل التوسيع الشعري في المخطط والنص.</p>
+              </div>
+              <button id="toggle-extending-btn" type="button" class="px-5 py-2.5 rounded-xl bg-bronze-500 hover:bg-bronze-600 text-white font-bold text-sm shadow-sm transition-all flex items-center justify-center gap-2 shrink-0">
+                <span id="extending-btn-label">أضف التوسيع الشعري (+ الأحلام)</span>
+              </button>
+            </div>
+
+            <!-- بطاقات الربط البصري -->
+            <div class="grid md:grid-cols-11 gap-4 items-center">
+              <!-- المجال المصدر -->
+              <div class="md:col-span-5 p-4 rounded-2xl bg-white dark:bg-navy-900 border border-ivory-300 dark:border-navy-700 space-y-2.5">
+                <div class="text-xs font-bold text-bronze-600 dark:text-bronze-300">المجال المصدر (Source Domain)</div>
+                <div class="font-amiri font-bold text-2xl text-navy-900 dark:text-ivory-50">النوم (SLEEP)</div>
+                <ul class="space-y-2 pt-2 text-sm">
+                  <li class="px-3 py-2 rounded-lg bg-ivory-100 dark:bg-navy-800 flex items-center justify-between">
+                    <span>انعدام النشاط</span>
+                    <span class="text-[11px] text-emerald-700 dark:text-emerald-400 font-bold">مطابقة معتادة</span>
+                  </li>
+                  <li class="px-3 py-2 rounded-lg bg-ivory-100 dark:bg-navy-800 flex items-center justify-between">
+                    <span>تعطل الإدراك</span>
+                    <span class="text-[11px] text-emerald-700 dark:text-emerald-400 font-bold">مطابقة معتادة</span>
+                  </li>
+                  <li class="px-3 py-2 rounded-lg bg-ivory-100 dark:bg-navy-800 flex items-center justify-between">
+                    <span>الاستلقاء</span>
+                    <span class="text-[11px] text-emerald-700 dark:text-emerald-400 font-bold">مطابقة معتادة</span>
+                  </li>
+                  <li id="source-dream-item" class="px-3 py-2.5 rounded-lg border-2 border-dashed border-ivory-300 dark:border-navy-700 text-navy-800/50 dark:text-ivory-200/45 flex items-center justify-between transition-all duration-300">
+                    <span class="font-bold">الأحلام (عنصر غير مستثمر عادةً)</span>
+                    <span id="source-dream-badge" class="text-[11px] font-bold">خارج المطابقة</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- أسهم الإسقاط -->
+              <div class="md:col-span-1 flex md:flex-col items-center justify-center gap-2 py-1 text-bronze-500">
+                <svg class="w-8 h-8 md:rotate-0 -rotate-90" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 12H5m0 0l6 6m-6-6l6-6" />
+                </svg>
+                <span class="text-[11px] font-bold text-center">إسقاط تصوري</span>
+              </div>
+
+              <!-- المجال الهدف -->
+              <div class="md:col-span-5 p-4 rounded-2xl bg-white dark:bg-navy-900 border border-ivory-300 dark:border-navy-700 space-y-2.5">
+                <div class="text-xs font-bold text-bronze-600 dark:text-bronze-300">المجال الهدف (Target Domain)</div>
+                <div class="font-amiri font-bold text-2xl text-navy-900 dark:text-ivory-50">الموت (DEATH)</div>
+                <ul class="space-y-2 pt-2 text-sm">
+                  <li class="px-3 py-2 rounded-lg bg-ivory-100 dark:bg-navy-800">سكون الجسد وتوقف حركته</li>
+                  <li class="px-3 py-2 rounded-lg bg-ivory-100 dark:bg-navy-800">غياب الوعي بالعالم المحيط</li>
+                  <li class="px-3 py-2 rounded-lg bg-ivory-100 dark:bg-navy-800">الاضطجاع والسكون التام</li>
+                  <li id="target-dream-item" class="px-3 py-2.5 rounded-lg border-2 border-dashed border-ivory-300 dark:border-navy-700 text-navy-800/50 dark:text-ivory-200/45 transition-all duration-300">
+                    <span id="target-dream-text">لا يوجد مقابل معتاد في التفكير اليومي...</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- النص الشعري: مسرحية هاملت -->
+          <div class="p-6 sm:p-7 rounded-2xl bg-ivory-50 dark:bg-navy-950 border-r-4 border-bronze-500 shadow-inner space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-bronze-600 dark:text-bronze-300">الشاهد الأدبي · مسرحية «هاملت» لشكسبير</span>
+              <span class="text-xs text-navy-800/60 dark:text-ivory-200/60">يتساءل هاملت عن الأحلام التي قد تأتي في نوم الموت</span>
+            </div>
+            <blockquote class="font-amiri text-xl sm:text-2xl leading-loose text-navy-900 dark:text-ivory-50">
+              «أن ننام لو نمنا، <span class="hamlet-highlight px-1 rounded transition-all duration-300">ربما نحلم</span>. نعم وتلك هي العقبة. فما قد تراه عند نوم الموت <span class="hamlet-highlight px-1 rounded transition-all duration-300">من أحلام</span> بعد أن نتخلص من متاعب الدنيا الفانية يجعلنا نتوقف،»
+            </blockquote>
+            <footer class="text-xs sm:text-sm text-navy-800/70 dark:text-ivory-200/70 pt-2 border-t border-ivory-200 dark:border-navy-800">
+              مسرحية هملت، تر. جمال عبد المقصود، المركز القومي للترجمة، ط2، 2009، ص 158.
+            </footer>
+          </div>
+
+          <p class="text-base leading-8 text-navy-800/90 dark:text-ivory-200/90">
+            فالشاعر هنا يستثمر استعارة «الموت نوم»، لكنه يضيف إليها عنصراً جديداً هو <strong>الأحلام</strong>. وبذلك لا يكتفي بتكرار الاستعارة المتعارف عليها، وإنما يمدّها إلى عنصر لم يكن داخلاً في المطابقة المعتادة.
+          </p>
+
+          <!-- تنبيه منهجي بارز -->
+          <div class="p-5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-300/80 dark:border-amber-700/50 flex items-start gap-3.5">
+            <span class="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-800 dark:text-amber-300 flex items-center justify-center shrink-0 font-bold text-lg">!</span>
+            <div class="text-sm sm:text-base leading-7 text-navy-900 dark:text-ivory-100">
+              <strong class="block text-amber-900 dark:text-amber-300 mb-1">تنبيه منهجي مهم:</strong>
+              ينبغي الانتباه إلى أن التوسيع <strong>لا يعني مجرد إطالة الاستعارة أو تكرارها في عدة أبيات</strong>، وإنما يعني إدخال عنصر تصوري جديد في المجال المصدر، ثم توظيفه في فهم المجال الهدف. ففي مثال هاملت، العنصر الجديد هو الحلم، والمجال الذي يجري توسيعه هو مجال النوم الذي يُفهم من خلاله الموت.
+            </div>
+          </div>
+        </article>
+
+        <!-- ========== 2. التفصيل (Elaborating) ========== -->
+        <article id="panel-elaborating" class="pattern-panel hidden space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ivory-200 dark:border-navy-800 pb-4">
+            <h3 class="font-amiri font-bold text-2xl sm:text-3xl text-navy-900 dark:text-ivory-50">
+              2. التفصيل <span class="text-bronze-600 dark:text-bronze-300 font-serif text-xl sm:text-2xl" dir="ltr">(Elaborating)</span>
+            </h3>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-bronze-400/15 text-bronze-700 dark:text-bronze-300 border border-bronze-400/30">
+              ملء خانات المخطط بخصائص غير مألوفة
+            </span>
+          </div>
+
+          <p class="text-base sm:text-[17px] leading-8 text-navy-800/90 dark:text-ivory-200/90">
+            يختلف <strong>التفصيل</strong> عن التوسيع؛ فهو لا يقوم على إضافة عنصر جديد إلى مجال الاستعارة، وإنما على <strong>ملء عناصر أو خانات موجودة في مخططها بطريقة غير مألوفة</strong>، تمنح الاستعارة مضموناً أكثر تحديداً وثراءً. ولتقريب الفكرة ننظر إلى الاستعارة التصورية: <strong class="text-navy-900 dark:text-ivory-50">الغضب سائل حار في وعاء</strong>.
+          </p>
+
+          <!-- أداة المقارنة التفاعلية لخانات المخطط -->
+          <div class="p-5 sm:p-6 rounded-2xl bg-ivory-100/90 dark:bg-navy-950/70 border border-ivory-300 dark:border-navy-800 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h4 class="font-bold text-base sm:text-lg text-navy-900 dark:text-ivory-50">مختبر ملء الخانات: «الغضب سائل حار في وعاء»</h4>
+                <p class="text-xs sm:text-sm text-navy-800/70 dark:text-ivory-200/70">بدّل بين الاستعمال اليومي وتفصيل أدريان ريتش لترى كيف تُملأ الخانات نفسها بخصائص دقيقة.</p>
+              </div>
+              <div class="inline-flex p-1 rounded-xl bg-white dark:bg-navy-900 border border-ivory-300 dark:border-navy-700 self-start sm:self-auto">
+                <button type="button" data-elab="everyday" class="elab-toggle-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-navy-900 text-ivory-50 dark:bg-bronze-500 dark:text-navy-950 transition-all">الاستعمال اليومي</button>
+                <button type="button" data-elab="poetic" class="elab-toggle-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-navy-800 dark:text-ivory-200 transition-all">تفصيل أدريان ريتش</button>
+              </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-4">
+              <div class="p-4 rounded-xl bg-white dark:bg-navy-900 border border-ivory-300 dark:border-navy-700 transition-all">
+                <span class="text-xs font-bold text-bronze-600 dark:text-bronze-300">الخانة 1 · الوعاء</span>
+                <div id="elab-slot-container" class="font-amiri font-bold text-xl text-navy-900 dark:text-ivory-50 mt-1">جسد الإنسان</div>
+                <p id="elab-slot-container-desc" class="text-xs sm:text-sm text-navy-800/75 dark:text-ivory-200/75 mt-1.5">الجسد الذي يحوي الانفعال بداخله.</p>
+              </div>
+              <div id="elab-card-substance" class="p-4 rounded-xl bg-white dark:bg-navy-900 border border-ivory-300 dark:border-navy-700 transition-all">
+                <span class="text-xs font-bold text-bronze-600 dark:text-bronze-300">الخانة 2 · المادة الساخنة</span>
+                <div id="elab-slot-substance" class="font-amiri font-bold text-xl text-navy-900 dark:text-ivory-50 mt-1">سائل حار / دم يغلي</div>
+                <p id="elab-slot-substance-desc" class="text-xs sm:text-sm text-navy-800/75 dark:text-ivory-200/75 mt-1.5">مثل: «اضطرم غضباً» و«جعل دمه يغلي».</p>
+              </div>
+              <div id="elab-card-release" class="p-4 rounded-xl bg-white dark:bg-navy-900 border border-ivory-300 dark:border-navy-700 transition-all">
+                <span class="text-xs font-bold text-bronze-600 dark:text-bronze-300">الخانة 3 · طريقة الخروج / الأثر</span>
+                <div id="elab-slot-release" class="font-amiri font-bold text-xl text-navy-900 dark:text-ivory-50 mt-1">انفجار غير موجّه</div>
+                <p id="elab-slot-release-desc" class="text-xs sm:text-sm text-navy-800/75 dark:text-ivory-200/75 mt-1.5">فقدان السيطرة واندفاع عشوائي للغضب.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- القصيدة والتحليل -->
+          <div class="grid lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-ivory-50 dark:bg-navy-950 border-r-4 border-bronze-500 shadow-inner space-y-3">
+              <div class="text-xs font-bold text-bronze-600 dark:text-bronze-300">
+                أدريان ريتش (Adrienne Rich) · «ظاهراتية الغضب» (The Phenomenology of Anger)
+              </div>
+              <div class="font-amiri text-xl leading-loose text-navy-900 dark:text-ivory-50 space-y-0.5">
+                <p>تخيّلات القتل: لا تكفي:</p>
+                <p>فالقتل يقطع الألم،</p>
+                <p>لكن القاتل يواصل المعاناة.</p>
+                <p>لا يكفي. حين أحلم بمواجهة</p>
+                <p>العدو، فهذا هو حلمي:</p>
+                <p><span class="elab-poem-hl px-1 rounded transition-colors">الأسيتيلين الأبيض</span></p>
+                <p>يتموّج من جسدي،</p>
+                <p>منطلقًا بلا جهد،</p>
+                <p><span class="elab-poem-hl px-1 rounded transition-colors">موجَّهًا بدقة</span></p>
+                <p><span class="elab-poem-hl px-1 rounded transition-colors">نحو العدو الحقيقي</span></p>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-4 text-sm sm:text-base leading-8 text-navy-800/90 dark:text-ivory-200/90">
+              <div class="p-5 rounded-2xl bg-ivory-100/70 dark:bg-navy-800/50 border border-ivory-200 dark:border-navy-700">
+                <h4 class="font-bold text-navy-900 dark:text-ivory-50 mb-2">تحليل كوفيتش (Kövecses):</h4>
+                <p>
+                  يرى كوفيتش أننا حين نفهم هذه القصيدة نستحضر في أذهاننا إحدى أكثر الاستعارات تواضعاً في تصور الغضب، وهي «الغضب سائل حار في وعاء»، التي تظهر في أمثلة لغوية يومية مثل «اضطرم غضباً» و«جعل دمه يغلي». أما في قصيدة ريتش فيكتسب السائل الحار تحديداً أدق بوصفه <strong>أسيتيلين</strong> (مادة كيميائية غازية سريعة الاشتعال)، ويُستبدل بالانفجار بوصفه حدثاً غير موجّه، <strong>توجيهُ مادة الأسيتيلين الخطرة نحو هدف الغضب</strong>.
+                </p>
+                <p class="mt-3">
+                  وحين عدّلت ريتش السائل الحار وجعلته مادة خطرة، فإنها أدخلت (على نحو لاواعٍ) تدقيقاً على الاستعارة اليومية. وينشأ الجزء الأكبر من حدسنا بالقصيدة من تعرّفنا (اللاواعي) على هذه النظرة الاستعارية العادية تماماً والمألوفة إلى الغضب.
+                </p>
+              </div>
+
+              <p>
+                يقوم التفصيل إذن على استثمار العناصر التي يتيحها المخطط التصوري وملئها بتفاصيل مخصوصة؛ فلا نضيف مجالاً تصورياً جديداً بالضرورة، بل نختار كيفية تمثيل العناصر الموجودة فيه، ونمنحها خصائص غير مألوفة.
+              </p>
+            </div>
+          </div>
+
+          <!-- ملاحظة لايكوف وتورنر المنهجية -->
+          <div class="p-5 rounded-2xl bg-navy-900/5 dark:bg-bronze-400/10 border border-navy-900/15 dark:border-bronze-400/30 flex items-start gap-3.5">
+            <span class="w-8 h-8 rounded-lg bg-navy-900 dark:bg-bronze-500 text-ivory-50 dark:text-navy-950 flex items-center justify-center shrink-0 font-bold">م</span>
+            <div class="text-sm sm:text-base leading-7 text-navy-900 dark:text-ivory-100">
+              <strong class="block text-navy-900 dark:text-bronze-300 mb-1">ملاحظة منهجية للايكوف وتورنر حول التأويل والوعي:</strong>
+              عندما نقول إن الشاعر يفصّل المخطط أو يوسّع الاستعارة، فإننا نصف أيضاً ما يقوم به <strong>القراء أثناء التأويل</strong>؛ إذ يستكملون العناصر والعلاقات التي يوحي بها النص، ولا يشترط أن تكون جميع هذه العمليات قرارات واعية اتخذها الشاعر مسبقاً.
+            </div>
+          </div>
+        </article>
+
+        <!-- ========== 3. مساءلة الاستعارة (Questioning) ========== -->
+        <article id="panel-questioning" class="pattern-panel hidden space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ivory-200 dark:border-navy-800 pb-4">
+            <h3 class="font-amiri font-bold text-2xl sm:text-3xl text-navy-900 dark:text-ivory-50">
+              3. مساءلة الاستعارة <span class="text-bronze-600 dark:text-bronze-300 font-serif text-xl sm:text-2xl" dir="ltr">(Questioning)</span>
+            </h3>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-bronze-400/15 text-bronze-700 dark:text-bronze-300 border border-bronze-400/30">
+              اختبار حدود الاستعارة وكشف قصورها
+            </span>
+          </div>
+
+          <p class="text-base sm:text-[17px] leading-8 text-navy-800/90 dark:text-ivory-200/90">
+            لا يقتصر الإبداع الشعري على توسيع الاستعارات المتعارف عليها أو تفصيل عناصرها، بل قد يتجه إلى <strong>مساءلة صلاحيتها وحدود قدرتها على تفسير التجربة الإنسانية</strong>. وتقوم هذه الآلية على أن يستعمل الشاعر استعارة مألوفة، ثم يكشف عن جانب من جوانب قصورها، أو عن نتيجة لا يمكن قبولها إذا طُبقت على نحو كامل. وبذلك يدفع القارئ إلى إعادة النظر في مدى ملاءمة التصور الاستعاري الذي اعتاد استخدامه.
+          </p>
+
+          <!-- مبدّل الأمثلة التفاعلي للمساءلة -->
+          <div class="flex flex-wrap gap-3">
+            <button type="button" data-qex="catullus" class="qex-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-navy-900 text-ivory-50 dark:bg-bronze-500 dark:text-navy-950 shadow-sm transition-all">
+              المثال الأول: الشاعر الروماني كاتولوس (Catullus)
+            </button>
+            <button type="button" data-qex="othello" class="qex-btn px-5 py-2.5 rounded-xl font-semibold text-sm bg-ivory-100 dark:bg-navy-800 text-navy-900 dark:text-ivory-100 border border-ivory-300 dark:border-navy-700 hover:border-bronze-400 transition-all">
+              المثال الثاني: مسرحية «عطيل» لشكسبير
+            </button>
+          </div>
+
+          <!-- المثال الأول: كاتولوس -->
+          <div id="qex-catullus" class="qex-panel grid lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-6 p-6 sm:p-7 rounded-2xl bg-ivory-50 dark:bg-navy-950 border-r-4 border-bronze-500 shadow-inner space-y-4">
+              <div class="text-xs font-bold text-bronze-600 dark:text-bronze-300">أبيات الشاعر الروماني كاتولوس (Catullus)</div>
+              <div class="font-amiri text-xl sm:text-2xl leading-loose text-navy-900 dark:text-ivory-50 space-y-0.5">
+                <p>تغرب الشموس مساءً؛</p>
+                <p>لتشرق من جديد في الصباح،</p>
+                <p>أما أنا وأنت فليس لنا،</p>
+                <p>متى غاب عن ناظرينا</p>
+                <p>شعاع الحياة القصير،</p>
+                <p>إلا أن ننام طويلاً،</p>
+                <p><span id="catullus-break-line" class="px-1 rounded transition-all">في ليل ليس له صباح.</span></p>
+              </div>
+              <footer class="text-xs sm:text-sm text-navy-800/70 dark:text-ivory-200/70 pt-2 border-t border-ivory-200 dark:border-navy-800">
+                غراميات كاتولوس، تر. أمين سلامة، دار الفكر العربي، 1955، ص 60.
+              </footer>
+            </div>
+
+            <div class="lg:col-span-6 space-y-4">
+              <div class="p-5 rounded-2xl bg-ivory-100/80 dark:bg-navy-950/70 border border-ivory-300 dark:border-navy-800 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-bold text-navy-900 dark:text-ivory-50">تحليل نقطة الانكسار الاستعاري</h4>
+                  <button type="button" id="catullus-reveal-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-700 hover:bg-rose-800 text-white transition-colors">
+                    اكشف نقطة القصور
+                  </button>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-3 text-sm">
+                  <div class="p-3.5 rounded-xl bg-white dark:bg-navy-900 border border-ivory-200 dark:border-navy-700">
+                    <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400 block mb-1">الاستعارتان المألوفتان</span>
+                    <strong>العمر يوم</strong> و<strong>الموت ليل</strong>: نفهم الانتقال من الحياة إلى الموت عبر الانتقال من النهار إلى الليل.
+                  </div>
+                  <div id="catullus-limit-box" class="p-3.5 rounded-xl bg-white dark:bg-navy-900 border border-ivory-200 dark:border-navy-700 transition-all">
+                    <span class="text-xs font-bold text-rose-700 dark:text-rose-400 block mb-1">حدود الاستعارة وقصورها</span>
+                    الليل في الطبيعة يعقبه النهار والشروق، أما الموت فلا تعقبه عودة إلى الحياة («في ليل ليس له صباح» — ليل مظلم أبدي).
+                  </div>
+                </div>
+
+                <p class="text-sm sm:text-base leading-7 text-navy-800/90 dark:text-ivory-200/90">
+                  أي إن الشمس تغيب ثم تعود إلى الظهور، ولكن حين ينطفئ نور حياتنا لا يبقى لنا سوى ليل مظلم أبدي ننام فيه. وهكذا يضع الشاعر حدوداً للاستعارة، إذ لا يمكن نقل جميع خصائص دورة النهار والليل إلى دورة الحياة والموت؛ فالاستعارة صالحة لفهم جانب من التجربة، لكنها لا تفسرها في جميع جوانبها.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- المثال الثاني: عطيل لشكسبير -->
+          <div id="qex-othello" class="qex-panel hidden grid lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-7 p-6 sm:p-7 rounded-2xl bg-ivory-50 dark:bg-navy-950 border-r-4 border-bronze-500 shadow-inner space-y-4">
+              <div class="text-xs font-bold text-bronze-600 dark:text-bronze-300">
+                مسرحية «عطيل» لشكسبير · الفصل الخامس، المشهد الثاني
+              </div>
+              <blockquote class="font-amiri text-lg sm:text-xl leading-loose text-navy-900 dark:text-ivory-50">
+                «عطيل: إنه السبب، إنه السبب يا نفسي. لن أذكره لك أنت أيتها النجوم الطاهرة. إنه السبب. ومع ذلك فلن أريق دمها ولن أخدش بشرتها الأشد بياضاً من الثلج، الملساء مثل مرمر القبر. غير أنها يتحتم عليها أن تموت وإلا خانت رجالاً آخرين. سأطفئ نور المصباح هذا ثم أطفئ نورها هي. <span class="othello-hl-1 px-1 rounded transition-all">إن أطفأتُكَ أنت يا خادم اللهب المضيء فبوسعي أن أستعيد نورك إن ندمت على فعلي وعدلت عن رأيي.</span> <span class="othello-hl-2 px-1 rounded transition-all">أما نورك أنت يا أدق نموذج أبدعته يد الطبيعة الصناع فمتى ما أطفأته لن أدري أين أجد رب النار الذي يستطيع أن يشعل نورك من جديد…</span>»
+              </blockquote>
+              <footer class="text-xs sm:text-sm text-navy-800/70 dark:text-ivory-200/70 pt-2 border-t border-ivory-200 dark:border-navy-800">
+                مأساة عطيل، تر. محمد مصطفى بدوي، المركز القومي للترجمة، ط2، 2009، ص 193.
+              </footer>
+            </div>
+
+            <div class="lg:col-span-5 space-y-4">
+              <div class="p-5 rounded-2xl bg-ivory-100/80 dark:bg-navy-950/70 border border-ivory-300 dark:border-navy-800 space-y-4">
+                <div class="flex items-center justify-between gap-2">
+                  <h4 class="font-bold text-navy-900 dark:text-ivory-50">التباين في استعارة «الحياة نور»</h4>
+                  <button type="button" id="othello-reveal-btn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-rose-700 hover:bg-rose-800 text-white transition-colors">
+                    أبرز التباين
+                  </button>
+                </div>
+
+                <div class="space-y-3 text-sm">
+                  <div class="p-3.5 rounded-xl bg-white dark:bg-navy-900 border-r-4 border-amber-500">
+                    <strong class="block text-amber-800 dark:text-amber-300 mb-1">الضوء المادي (المصباح / الشمعة)</strong>
+                    يمكن إطفاؤه ثم <strong>إعادة إشعاله</strong> مرة أخرى إن ندم الفاعل وعدل عن رأيه.
+                  </div>
+                  <div class="p-3.5 rounded-xl bg-white dark:bg-navy-900 border-r-4 border-rose-600">
+                    <strong class="block text-rose-800 dark:text-rose-300 mb-1">الحياة الإنسانية (ديدمونة)</strong>
+                    <strong>يستحيل استرجاعها</strong> أو إشعال نورها من جديد متى أُزهقت.
+                  </div>
+                </div>
+
+                <p class="text-sm sm:text-base leading-7 text-navy-800/90 dark:text-ivory-200/90">
+                  حين يفكر عطيل في قتل ديدمونة، يشبّه حياتها بضوء شمعة (الحياة نور)، غير أنه يواجه حدود هذا التصور؛ فيبرز التباين الجوهري بين قابلية الضوء المادي للإعادة واستحالة استرجاع الحياة الإنسانية.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- خلاصة منهجية حول المساءلة -->
+          <div class="p-5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-300/80 dark:border-amber-700/50 text-sm sm:text-base leading-7 text-navy-900 dark:text-ivory-100">
+            <strong class="text-amber-900 dark:text-amber-300">حقيقة المساءلة:</strong>
+            لا تعني مساءلة الاستعارة مجرد الاعتراض عليها أو رفضها، وإنما تعني إظهار حدودها عندما لا تستطيع تفسير جانب من التجربة، أو عندما تؤدي بعض نتائجها إلى تصورات لا تنسجم مع المعرفة التي نمتلكها. وقد يكتفي الشاعر بالكشف عن هذا القصور، وقد يقدّم تصوراً بديلاً يعيد من خلاله بناء التجربة.
+          </div>
+        </article>
+
+        <!-- ========== 4. التركيب (Composing) ========== -->
+        <article id="panel-composing" class="pattern-panel hidden space-y-8">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-ivory-200 dark:border-navy-800 pb-4">
+            <h3 class="font-amiri font-bold text-2xl sm:text-3xl text-navy-900 dark:text-ivory-50">
+              4. التركيب <span class="text-bronze-600 dark:text-bronze-300 font-serif text-xl sm:text-2xl" dir="ltr">(Composing)</span>
+            </h3>
+            <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-bronze-400/15 text-bronze-700 dark:text-bronze-300 border border-bronze-400/30">
+              تفاعل استعارتين أو أكثر في بنية واحدة
+            </span>
+          </div>
+
+          <p class="text-base sm:text-[17px] leading-8 text-navy-800/90 dark:text-ivory-200/90">
+            يمثل <strong>التركيب</strong> نمطاً مهماً من أنماط الإبداع الاستعاري؛ إذ يوظف الشاعر استعارتين تصوريتين متعارفاً عليهما أو أكثر في المقطع نفسه، وقد تجتمع هذه الاستعارات حتى داخل الجملة الواحدة، فتتضافر في بناء تصور شعري مركب.
+          </p>
+
+          <!-- الفارق المنهجي الحاسم -->
+          <div class="grid md:grid-cols-2 gap-4">
+            <div class="p-5 rounded-2xl bg-ivory-100/90 dark:bg-navy-950/70 border border-ivory-300 dark:border-navy-800">
+              <span class="text-xs font-bold text-navy-800/60 dark:text-ivory-200/60 block mb-1">ليس تركيباً بالضرورة</span>
+              <h4 class="font-amiri font-bold text-xl text-navy-900 dark:text-ivory-50 mb-2">مجرد اجتماع تعبيرات مجازية متعددة</h4>
+              <p class="text-sm leading-7 text-navy-800/85 dark:text-ivory-200/85">
+                ليس كل نص يحتوي على استعارات متعددة نصاً مركباً بالمعنى المقصود هنا؛ فقد تتجاور الاستعارات في نص واحد دون أن يتفاعل بعضها مع بعض تصوريّاً.
+              </p>
+            </div>
+            <div class="p-5 rounded-2xl bg-navy-900 text-ivory-50 dark:bg-navy-800 border border-bronze-500/40">
+              <span class="text-xs font-bold text-bronze-300 block mb-1">المعيار الدقيق للتركيب</span>
+              <h4 class="font-amiri font-bold text-xl text-ivory-50 mb-2">التركيب التصوري التفاعلي</h4>
+              <p class="text-sm leading-7 text-ivory-200/90">
+                يتحقق التركيب عندما <strong>تتفاعل الاستعارات على المستوى التصوري</strong>، بحيث يسهم بعضها في تحديد دلالة بعضها الآخر، وينشأ عن اجتماعها معنى أكثر ثراءً وتعقيداً مما يمكن أن تنتجه كل استعارة بمفردها.
+              </p>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-bronze-400/15 dark:bg-bronze-400/10 border border-bronze-400/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <h4 class="font-bold text-navy-900 dark:text-ivory-50">تطبيقان تفاعليان كاملان لنمط التركيب</h4>
+              <p class="text-sm text-navy-800/80 dark:text-ivory-200/80 mt-0.5">
+                انتقل مباشرة إلى مختبر التحليل الشعري أدناه لتفكيك قصيدة «استعارات» لسيلفيا بلاث (9 أسطر) والـسوناتة الثالثة والسبعين لشكسبير.
+              </p>
+            </div>
+            <a href="#lab" class="px-5 py-2.5 rounded-xl bg-navy-900 dark:bg-bronze-500 text-ivory-50 dark:text-navy-950 font-bold text-sm text-center shrink-0 hover:opacity-90 transition-opacity">
+              افتح مختبر التحليل ↓
+            </a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== القسم الثالث: مختبر التحليل الشعري (تطبيقات التركيب) ==================== -->
+    <section id="lab" class="scroll-mt-24 space-y-10">
+      <div class="border-b border-ivory-300 dark:border-navy-800 pb-5">
+        <span class="text-xs font-bold tracking-wide text-bronze-600 dark:text-bronze-300">القسم الثالث · تطبيقات تفاعلية لنمط التركيب (Composing)</span>
+        <h2 class="font-amiri font-bold text-3xl sm:text-4xl text-navy-900 dark:text-ivory-50 mt-1">
+          مختبر التحليل الشعري
+        </h2>
+        <p class="text-sm sm:text-base text-navy-800/80 dark:text-ivory-200/80 mt-2">
+          تفاعل مباشرة مع النصوص الشعرية الكاملة لاكتشاف الاستعارات التواضعية وكيفية تآلفها وتشابكها في بناء الصورة الشعرية.
+        </p>
+      </div>
+
+      <!-- ===== المختبر 1: سيلفيا بلاث (قصيدة استعارات - 9 أسطر كاملة) ===== -->
+      <div class="rounded-3xl bg-white dark:bg-navy-900 border border-ivory-300 dark:border-navy-800 shadow-sm overflow-hidden">
+        <div class="p-6 sm:p-8 bg-ivory-100/80 dark:bg-navy-950/60 border-b border-ivory-200 dark:border-navy-800 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold text-bronze-600 dark:text-bronze-300">المختبر الأول · لغز من 9 أسطر يدور حول المرأة الحامل</span>
+            <h3 class="font-amiri font-bold text-2xl sm:text-3xl text-navy-900 dark:text-ivory-50 mt-1">
+              قصيدة «استعارات» (Metaphors) — سيلفيا بلاث
+            </h3>
+            <p class="text-xs sm:text-sm text-navy-800/70 dark:text-ivory-200/70 mt-1">
+              (Plath, 1981, p. 116) · تر. سامر أبو هواش، أكثر من طريقة لائقة للغرق (مختارات شعرية)، منشورات الجمل، 2009، ص 67.
+            </p>
+          </div>
+          <button type="button" id="plath-reset-btn" class="px-4 py-2 rounded-xl text-xs font-bold border border-ivory-300 dark:border-navy-700 bg-white dark:bg-navy-900 hover:border-bronze-400 transition-colors self-start md:self-auto">
+            إظهار جميع التظليلات / إعادة ضبط
+          </button>
+        </div>
+
+        <div class="p-6 sm:p-8 grid lg:grid-cols-12 gap-8 items-start">
+          <!-- الأسطر التسعة الكاملة التفاعلية -->
+          <div class="lg:col-span-7 p-6 rounded-2xl bg-ivory-50 dark:bg-navy-950 border-r-4 border-bronze-500 shadow-inner">
+            <div class="flex items-center justify-between gap-2 text-xs text-navy-800/60 dark:text-ivory-200/60 mb-3">
+              <span>انقر على أي سطر مرتبط أو على أزرار الاستعارات المقابلة لتحليله:</span>
+              <span class="px-2 py-0.5 rounded-md bg-bronze-400/15 text-bronze-700 dark:text-bronze-300 font-bold shrink-0">9 أسطر</span>
+            </div>
+            <div id="plath-poem" class="font-amiri text-xl sm:text-[22px] leading-loose space-y-1.5">
+              <p class="px-2.5 py-1 rounded-lg text-navy-900/90 dark:text-ivory-100/90">أنا أحجية بتسعة مقاطع لفظية،</p>
+              <p data-plath-key="animals" class="plath-line cursor-pointer px-2.5 py-1 rounded-lg transition-all hover:bg-bronze-400/15">أنا <span class="plath-phrase-animals px-1 rounded transition-all">فيل</span>، أنا منزل ثقيل،</p>
+              <p data-plath-key="plants" class="plath-line cursor-pointer px-2.5 py-1 rounded-lg transition-all hover:bg-bronze-400/15"><span class="plath-phrase-plants px-1 rounded transition-all">بطيخة تمشي على ساقي نبتة رفيعتين</span>.</p>
+              <p data-plath-key="fruits" class="plath-line cursor-pointer px-2.5 py-1 rounded-lg transition-all hover:bg-bronze-400/15">آه أيتها <span class="plath-phrase-fruits px-1 rounded transition-all">الفاكهة الحمراء</span>، يا أخشاب الأبنوس الرائعة!</p>
+              <p class="px-2.5 py-1 rounded-lg text-navy-900/90 dark:text-ivory-100/90">هذا الخبز الوفير تنضج خميرته.</p>
+              <p class="px-2.5 py-1 rounded-lg text-navy-900/90 dark:text-ivory-100/90">مالٌ صُكَّ توّاً في الحقيبة السميكة.</p>
+              <p data-plath-key="animals" class="plath-line cursor-pointer px-2.5 py-1 rounded-lg transition-all hover:bg-bronze-400/15">أنا وسيلة، مسرح، <span class="plath-phrase-animals px-1 rounded transition-all">بقرة حبلى</span>.</p>
+              <p class="px-2.5 py-1 rounded-lg text-navy-900/90 dark:text-ivory-100/90">لقد التهمت سلة من التفاح الأخضر،</p>
+              <p data-plath-key="journey" class="plath-line cursor-pointer px-2.5 py-1 rounded-lg transition-all hover:bg-bronze-400/15"><span class="plath-phrase-journey px-1 rounded transition-all">ركبت قطاراً لا نزول منه</span>.</p>
+            </div>
+          </div>
+
+          <!-- لوحة الاستعارات التواضعية الأربع -->
+          <div class="lg:col-span-5 space-y-4">
+            <h4 class="font-bold text-base text-navy-900 dark:text-ivory-50">الاستعارات التصورية التواضعية المؤلَّف بينها:</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+              <button type="button" data-plath-key="plants" class="plath-btn text-right p-3.5 rounded-xl border border-ivory-300 dark:border-navy-700 bg-ivory-50/70 dark:bg-navy-950/60 hover:border-bronze-400 transition-all">
+                <div class="font-bold text-sm text-navy-900 dark:text-ivory-50">1. الناس نباتات</div>
+                <div class="text-xs text-navy-800/70 dark:text-ivory-200/70 mt-0.5">بطيخة تمشي على ساقين</div>
+              </button>
+
+              <button type="button" data-plath-key="animals" class="plath-btn text-right p-3.5 rounded-xl border border-ivory-300 dark:border-navy-700 bg-ivory-50/70 dark:bg-navy-950/60 hover:border-bronze-400 transition-all">
+                <div class="font-bold text-sm text-navy-900 dark:text-ivory-50">2. الناس حيوانات</div>
+                <div class="text-xs text-navy-800/70 dark:text-ivory-200/70 mt-0.5">فيل، بقرة حبلى (بقرة بعجل)</div>
+              </button>
+
+              <button type="button" data-plath-key="fruits" class="plath-btn text-right p-3.5 rounded-xl border border-ivory-300 dark:border-navy-700 bg-ivory-50/70 dark:bg-navy-950/60 hover:border-bronze-400 transition-all">
+                <div class="font-bold text-sm text-navy-900 dark:text-ivory-50">3. الناس فواكه</div>
+                <div class="text-xs text-navy-800/70 dark:text-ivory-200/70 mt-0.5">فاكهة حمراء</div>
+              </button>
+
+              <button type="button" data-plath-key="journey" class="plath-btn text-right p-3.5 rounded-xl border border-ivory-300 dark:border-navy-700 bg-ivory-50/70 dark:bg-navy-950/60 hover:border-bronze-400 transition-all">
+                <div class="font-bold text-sm text-navy-900 dark:text-ivory-50">4. الحياة سفر</div>
+                <div class="text-xs text-navy-800/70 dark:text-ivory-200/70 mt-0.5">قطار مركوب، وليس ثمة نزول</div>
+              </button>
+            </div>
+
+            <!-- صندوق التفسير التفاعلي لبلاث -->
+            <div id="plath-info-box" class="p-4 rounded-xl bg-navy-900 text-ivory-50 dark:bg-navy-800 text-sm leading-7">
+              <strong id="plath-info-title" class="text-bronze-300 block mb-1">اختر استعارة أو سطراً شعرياً</strong>
+              <p id="plath-info-desc">ألّفت سيلفيا بلاث في قصيدتها المكوّنة من تسعة أسطر بين عدة استعارات تصورية تواضعية مألوفة لتصوير تجربة الحمل في هيئة لغز شعري مركب.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== المختبر 2: السوناتة الثالثة والسبعون لشكسبير ===== -->
+      <div class="rounded-3xl bg-white dark:bg-navy-900 border border-ivory-300 dark:border-navy-800 shadow-sm overflow-hidden">
+        <div class="p-6 sm:p-8 bg-ivory-100/80 dark:bg-navy-950/60 border-b border-ivory-200 dark:border-navy-800">
+          <span class="text-xs font-bold text-bronze-600 dark:text-bronze-300">المختبر الثاني · نموذج لايكوف وتورنر للتركيب التفاعلي</span>
+          <h3 class="font-amiri font-bold text-2xl sm:text-3xl text-navy-900 dark:text-ivory-50 mt-1">
+            السوناتة الثالثة والسبعون لشكسبير
+          </h3>
+          <p class="text-xs sm:text-sm text-navy-800/70 dark:text-ivory-200/70 mt-1">
+            سونيتات شكسبير، تر. بدر توفيق، مؤسسة أخبار اليوم، ط1، 1988، ص 162.
+          </p>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-8">
+          <div class="grid lg:grid-cols-12 gap-8 items-start">
+            <!-- الأبيات الأربعة + شرحها -->
+            <div class="lg:col-span-6 space-y-4">
+              <div class="p-6 rounded-2xl bg-ivory-50 dark:bg-navy-950 border-r-4 border-bronze-500 shadow-inner space-y-2 font-amiri text-xl sm:text-2xl leading-loose">
+                <p id="sonnet-line-1" class="sonnet-line px-2 py-0.5 rounded-lg transition-all">في كياني ترى الشفق الذي كان في ذلك اليوم</p>
+                <p id="sonnet-line-2" class="sonnet-line px-2 py-0.5 rounded-lg transition-all">يذوي في الغرب مثل الشمس بعد الغروب،</p>
+                <p id="sonnet-line-3" class="sonnet-line px-2 py-0.5 rounded-lg transition-all">تأخذها الليلة الظلماء رويداً رويداً إلى مكان بعيد،</p>
+                <p id="sonnet-line-4" class="sonnet-line px-2 py-0.5 rounded-lg transition-all">حيث الوجه الآخر للموت الذي يطوي الجميع في هدوء.</p>
+              </div>
+              <p class="text-sm sm:text-base leading-7 text-navy-800/85 dark:text-ivory-200/85">
+                يقول شكسبير إنه يرى في نفسه شفق يوم يخبو في الغرب بعد الغروب، ثم تأتي الليلة السوداء (الليلة الظلماء) فتنتزعه، وهي قرين الموت الذي يختم كل شيء بالسكون. ويتضمن هذا المقطع <strong>خمس استعارات تصورية على الأقل</strong>.
+              </p>
+            </div>
+
+            <!-- أزرار الاستعارات الخمس وتفاصيلها -->
+            <div class="lg:col-span-6 space-y-3">
+              <div class="text-xs font-bold text-bronze-600 dark:text-bronze-300">انقر على كل استعارة لاستعراض أمثلتها اليومية وتفاعلها داخل النص:</div>
+              <div class="flex flex-wrap gap-2" id="sonnet-metaphor-btns">
+                <button type="button" data-sonnet="substance" class="sonnet-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-ivory-50 dark:bg-bronze-500 dark:text-navy-950 transition-all">
+                  1. الضوء مادة
+                </button>
+                <button type="button" data-sonnet="actions" class="sonnet-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-ivory-100 dark:bg-navy-800 text-navy-900 dark:text-ivory-100 border border-ivory-300 dark:border-navy-700 hover:border-bronze-400 transition-all">
+                  2. الأحداث أعمال
+                </button>
+                <button type="button" data-sonnet="possession" class="sonnet-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-ivory-100 dark:bg-navy-800 text-navy-900 dark:text-ivory-100 border border-ivory-300 dark:border-navy-700 hover:border-bronze-400 transition-all">
+                  3. الحياة امتلاك شيء نفيس
+                </button>
+                <button type="button" data-sonnet="day" class="sonnet-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-ivory-100 dark:bg-navy-800 text-navy-900 dark:text-ivory-100 border border-ivory-300 dark:border-navy-700 hover:border-bronze-400 transition-all">
+                  4. العمر يوم
+                </button>
+                <button type="button" data-sonnet="light" class="sonnet-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-ivory-100 dark:bg-navy-800 text-navy-900 dark:text-ivory-100 border border-ivory-300 dark:border-navy-700 hover:border-bronze-400 transition-all">
+                  5. الحياة نور
+                </button>
+              </div>
+
+              <!-- بطاقة تفاصيل الاستعارة المختارة -->
+              <div id="sonnet-detail-card" class="p-5 rounded-2xl bg-ivory-100/90 dark:bg-navy-950/80 border border-bronze-400/50 space-y-3 transition-all">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h4 id="sonnet-card-ar" class="font-amiri font-bold text-2xl text-navy-900 dark:text-ivory-50">الضوء مادة</h4>
+                  <span id="sonnet-card-en" class="text-xs font-serif font-semibold px-2.5 py-1 rounded-md bg-bronze-400/20 text-bronze-700 dark:text-bronze-300" dir="ltr">LIGHT IS A SUBSTANCE</span>
+                </div>
+                <div class="text-sm leading-7 text-navy-800 dark:text-ivory-200">
+                  <strong class="text-bronze-700 dark:text-bronze-300">أمثلتها اليومية:</strong>
+                  <span id="sonnet-card-examples">«تسلّل النور من النافذة»، «خيوط من الضوء».</span>
+                </div>
+                <div class="text-sm leading-7 text-navy-800/90 dark:text-ivory-200/90 pt-2 border-t border-ivory-300/70 dark:border-navy-800">
+                  <strong class="text-navy-900 dark:text-ivory-50">تفاعلها في المقطع الشعري:</strong>
+                  <span id="sonnet-card-role">يُتصوّر الشفق (الضوء) شيئاً مادياً يمكن أن يذوي وأن يُنتزع ويُؤخذ إلى مكان بعيد.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- مخطط تشابك الاستعارات في صورة «الليلة السوداء / الليلة الظلماء تنتزع الشفق» -->
+          <div class="p-6 rounded-2xl bg-navy-900 text-ivory-50 dark:bg-navy-950 border border-bronze-500/35 space-y-6">
+            <div class="text-center max-w-2xl mx-auto">
+              <span class="text-xs font-bold text-bronze-300">التفاعل التصوري المتماسك</span>
+              <h4 class="font-amiri font-bold text-2xl sm:text-3xl mt-1">كيف تتشابك الاستعارات في صورة «الليلة الظلماء / الليلة السوداء تنتزع الشفق»؟</h4>
+            </div>
+
+            <!-- رسم SVG تفاعلي يوضح البنية المركبة -->
+            <div class="w-full overflow-hidden rounded-2xl bg-white/5 border border-white/10 p-4">
+              <svg viewBox="0 0 800 220" class="w-full h-auto" role="img" aria-label="مخطط تشابك الاستعارات الخمس في السوناتة الثالثة والسبعين">
+                <!-- خطوط الوصل -->
+                <line x1="400" y1="110" x2="140" y2="55" stroke="#C99E5C" stroke-width="2" stroke-dasharray="5,4" />
+                <line x1="400" y1="110" x2="140" y2="165" stroke="#C99E5C" stroke-width="2" stroke-dasharray="5,4" />
+                <line x1="400" y1="110" x2="660" y2="55" stroke="#C99E5C" stroke-width="2" stroke-dasharray="5,4" />
+                <line x1="400" y1="110" x2="660" y2="165" stroke="#C99E5C" stroke-width="2" stroke-dasharray="5,4" />
+
+                <!-- العقدة المركزية -->
+                <rect x="260" y="70" width="280" height="80" rx="16" fill="#A67C42" />
+                <text x="400" y="103" text-anchor="middle" fill="#FDFBF7" font-family="Amiri, serif" font-size="20" font-weight="bold">الليلة الظلماء تنتزع الشفق</text>
+                <text x="400" y="129" text-anchor="middle" fill="#FAF6EE" font-family="Tajawal, sans-serif" font-size="13">بنية تصورية متماسكة لاقتراب الموت</text>
+
+                <!-- العقدة 1: يمين أعلى -->
+                <rect x="560" y="22" width="220" height="64" rx="12" fill="#1D2D44" stroke="#DFC191" stroke-width="1.5" />
+                <text x="670" y="48" text-anchor="middle" fill="#DFC191" font-family="Tajawal, sans-serif" font-size="13" font-weight="bold">وصف الليلة بالظلماء / السوداء</text>
+                <text x="670" y="70" text-anchor="middle" fill="#FAF6EE" font-family="Tajawal, sans-serif" font-size="12">يربط (العمر يوم) بـ (الموت ليل)</text>
+
+                <!-- العقدة 2: يمين أسفل -->
+                <rect x="560" y="134" width="220" height="64" rx="12" fill="#1D2D44" stroke="#DFC191" stroke-width="1.5" />
+                <text x="670" y="160" text-anchor="middle" fill="#DFC191" font-family="Tajawal, sans-serif" font-size="13" font-weight="bold">ظهور الليل</text>
+                <text x="670" y="182" text-anchor="middle" fill="#FAF6EE" font-family="Tajawal, sans-serif" font-size="12">يستدعي (الموت ليل) و(الحياة نور)</text>
+
+                <!-- العقدة 3: يسار أعلى -->
+                <rect x="20" y="22" width="220" height="64" rx="12" fill="#1D2D44" stroke="#DFC191" stroke-width="1.5" />
+                <text x="130" y="48" text-anchor="middle" fill="#DFC191" font-family="Tajawal, sans-serif" font-size="13" font-weight="bold">فعل الانتزاع</text>
+                <text x="130" y="70" text-anchor="middle" fill="#FAF6EE" font-family="Tajawal, sans-serif" font-size="12">يفعّل (الحياة امتلاك شيء نفيس)</text>
+
+                <!-- العقدة 4: يسار أسفل -->
+                <rect x="20" y="134" width="220" height="64" rx="12" fill="#1D2D44" stroke="#DFC191" stroke-width="1.5" />
+                <text x="130" y="160" text-anchor="middle" fill="#DFC191" font-family="Tajawal, sans-serif" font-size="13" font-weight="bold">الليلة الظلماء بوصفها فاعلاً</text>
+                <text x="130" y="182" text-anchor="middle" fill="#FAF6EE" font-family="Tajawal, sans-serif" font-size="12">يفعّل (الأحداث أعمال)</text>
+              </svg>
+            </div>
+
+            <!-- الخطوات الأربع المفصلة من النص -->
+            <div class="grid sm:grid-cols-2 gap-3 text-sm leading-7">
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <strong class="text-bronze-300">1.</strong> يربط وصف الليل بالأسود (والليلة بالظلماء) بين <em>العمر بوصفه يوماً</em> وبين <em>الموت بوصفه ليلاً</em>.
+              </div>
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <strong class="text-bronze-300">2.</strong> يستدعي ظهور الليل استعارتي <em>الموت ليل</em> و<em>الحياة نور</em>.
+              </div>
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <strong class="text-bronze-300">3.</strong> يفعّل فعل الانتزاع استعارة <em>الحياة امتلاك شيء نفيس</em>، لأن الحياة تظهر بوصفها شيئاً يمكن فقده أو سلبه.
+              </div>
+              <div class="p-4 rounded-xl bg-white/5 border border-white/10">
+                <strong class="text-bronze-300">4.</strong> يفعّل كذلك استعارة <em>الأحداث أعمال</em>، إذ يُتصور الموت حدثاً ناتجاً عن فعل يقوم به فاعل، هو الليلة الظلماء (الليل المظلم) في هذه الصورة.
+              </div>
+            </div>
+
+            <p class="text-sm sm:text-base text-ivory-100/90 leading-8 text-center pt-2 border-t border-white/15">
+              وبهذه الطريقة لا يكتفي الشاعر بوضع استعارات متعددة في مقطع واحد، بل يركّبها في بنية تصورية متماسكة؛ فالليل لا يمثل مجرد وقت من أوقات اليوم، بل يصبح فاعلاً ينتزع النور، وهذا النور يمثل الحياة، وانتزاعه يمثل فقدانها.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== القسم الرابع: الخلاصة والجدول المقارن الشامل ==================== -->
+    <section id="summary" class="scroll-mt-24 space-y-8">
+      <div class="border-b border-ivory-300 dark:border-navy-800 pb-5">
+        <span class="text-xs font-bold tracking-wide text-bronze-600 dark:text-bronze-300">القسم الرابع · التركيب المنهجي</span>
+        <h2 class="font-amiri font-bold text-3xl sm:text-4xl text-navy-900 dark:text-ivory-50 mt-1">
+          المقارنة الشاملة وخلاصة الدرس
+        </h2>
+      </div>
+
+      <!-- الجدول المقارن الشامل -->
+      <div class="rounded-3xl bg-white dark:bg-navy-900 border border-ivory-300 dark:border-navy-800 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-right border-collapse min-w-[780px]">
+            <thead>
+              <tr class="bg-navy-900 text-ivory-50 dark:bg-navy-950 text-xs sm:text-sm">
+                <th class="py-4 px-4 font-bold">النمط</th>
+                <th class="py-4 px-4 font-bold">المصطلح الإنجليزي</th>
+                <th class="py-4 px-4 font-bold">الآلية المعرفية</th>
+                <th class="py-4 px-4 font-bold">الاستعارة الأساس</th>
+                <th class="py-4 px-4 font-bold">المثال الشعري</th>
+                <th class="py-4 px-4 font-bold">الفارق المنهجي</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-ivory-200 dark:divide-navy-800 text-sm leading-7">
+              <tr class="hover:bg-ivory-50 dark:hover:bg-navy-800/50 transition-colors">
+                <td class="py-4 px-4 font-amiri font-bold text-lg text-bronze-700 dark:text-bronze-300">التوسيع</td>
+                <td class="py-4 px-4 font-serif text-navy-800 dark:text-ivory-200" dir="ltr">Extending</td>
+                <td class="py-4 px-4">إضافة عنصر تصوري جديد إلى المجال المصدر لم يكن داخلاً في المطابقة المعتادة.</td>
+                <td class="py-4 px-4 font-semibold">الموت نوم (DEATH IS SLEEP)</td>
+                <td class="py-4 px-4">«هاملت» لشكسبير (إضافة عنصر الأحلام إلى نوم الموت).</td>
+                <td class="py-4 px-4 text-navy-800/80 dark:text-ivory-200/80">ليس مجرد إطالة أو تكرار للاستعارة في عدة أبيات.</td>
+              </tr>
+              <tr class="hover:bg-ivory-50 dark:hover:bg-navy-800/50 transition-colors">
+                <td class="py-4 px-4 font-amiri font-bold text-lg text-bronze-700 dark:text-bronze-300">التفصيل</td>
+                <td class="py-4 px-4 font-serif text-navy-800 dark:text-ivory-200" dir="ltr">Elaborating</td>
+                <td class="py-4 px-4">ملء عناصر وخانات موجودة في المخطط بطريقة غير مألوفة تمنحها تحديداً وثراءً.</td>
+                <td class="py-4 px-4 font-semibold">الغضب سائل حار في وعاء</td>
+                <td class="py-4 px-4">«ظاهراتية الغضب» لأدريان ريتش (الأسيتيلين الأبيض الموجّه بدقة).</td>
+                <td class="py-4 px-4 text-navy-800/80 dark:text-ivory-200/80">لا يضيف مجالاً جديداً بل يخصّص الخانات القائمة ويدقّقها.</td>
+              </tr>
+              <tr class="hover:bg-ivory-50 dark:hover:bg-navy-800/50 transition-colors">
+                <td class="py-4 px-4 font-amiri font-bold text-lg text-bronze-700 dark:text-bronze-300">مساءلة الاستعارة</td>
+                <td class="py-4 px-4 font-serif text-navy-800 dark:text-ivory-200" dir="ltr">Questioning</td>
+                <td class="py-4 px-4">الكشف عن حدود الاستعارة أو قصورها أو نتائجها غير المقبولة عند تطبيقها بالكامل.</td>
+                <td class="py-4 px-4 font-semibold">العمر يوم / الموت ليل / الحياة نور</td>
+                <td class="py-4 px-4">كاتولوس (ليل ليس له صباح) و«عطيل» لشكسبير (استحالة إعادة إشعال نور الحياة).</td>
+                <td class="py-4 px-4 text-navy-800/80 dark:text-ivory-200/80">ليست مجرد رفض، بل كشف للحدود وقد تقترح تصوراً بديلاً.</td>
+              </tr>
+              <tr class="hover:bg-ivory-50 dark:hover:bg-navy-800/50 transition-colors">
+                <td class="py-4 px-4 font-amiri font-bold text-lg text-bronze-700 dark:text-bronze-300">التركيب</td>
+                <td class="py-4 px-4 font-serif text-navy-800 dark:text-ivory-200" dir="ltr">Composing</td>
+                <td class="py-4 px-4">توظيف استعارتين أو أكثر في المقطع أو الجملة نفسها في بنية متفاعلة واحدة.</td>
+                <td class="py-4 px-4 font-semibold">الناس نباتات/حيوانات/فواكه، الحياة سفر؛ الضوء مادة، الأحداث أعمال، الحياة امتلاك شيء نفيس، العمر يوم، الحياة نور</td>
+                <td class="py-4 px-4">«استعارات» لسيلفيا بلاث (9 أسطر) والـسوناتة 73 لشكسبير.</td>
+                <td class="py-4 px-4 text-navy-800/80 dark:text-ivory-200/80">يختلف عن مجرد تعدد الاستعارات؛ يشترط التفاعل التصوري بينها.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- الخلاصة الكاملة للنص -->
+      <div class="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-ivory-100 to-white dark:from-navy-900 dark:to-navy-950 border border-bronze-400/40 shadow-sm space-y-5">
+        <h3 class="font-amiri font-bold text-2xl sm:text-3xl text-navy-900 dark:text-ivory-50">خلاصة</h3>
+        <p class="text-base sm:text-[17px] leading-8 text-navy-900 dark:text-ivory-100">
+          تُظهر الأنماط الأربعة أن الإبداع الشعري لا يتطلب بالضرورة إنشاء استعارات تصورية جديدة من أساسها، بل يمكن أن يتحقق من خلال إعادة تشكيل الاستعارات المتعارف عليها:
+        </p>
+        <div class="grid sm:grid-cols-2 gap-3 text-sm sm:text-base">
+          <div class="p-4 rounded-2xl bg-white/90 dark:bg-navy-900 border border-ivory-200 dark:border-navy-800">
+            <strong class="text-bronze-700 dark:text-bronze-300">في التوسيع:</strong> يضيف الشاعر عنصراً تصورياً جديداً إلى الاستعارة.
+          </div>
+          <div class="p-4 rounded-2xl bg-white/90 dark:bg-navy-900 border border-ivory-200 dark:border-navy-800">
+            <strong class="text-bronze-700 dark:text-bronze-300">في التفصيل:</strong> يملأ عناصر المخطط الموجود بخصائص وتفاصيل غير مألوفة.
+          </div>
+          <div class="p-4 rounded-2xl bg-white/90 dark:bg-navy-900 border border-ivory-200 dark:border-navy-800">
+            <strong class="text-bronze-700 dark:text-bronze-300">في مساءلة الاستعارة:</strong> يكشف عن حدودها أو قصورها في تفسير التجربة.
+          </div>
+          <div class="p-4 rounded-2xl bg-white/90 dark:bg-navy-900 border border-ivory-200 dark:border-navy-800">
+            <strong class="text-bronze-700 dark:text-bronze-300">في التركيب:</strong> يجمع عدة استعارات تصورية في بنية واحدة تتفاعل عناصرها لإنتاج معنى مركب.
+          </div>
+        </div>
+        <p class="text-base sm:text-[17px] leading-8 text-navy-800/90 dark:text-ivory-200/90 pt-2">
+          وهكذا تظل الاستعارات اليومية مورداً أساسياً للإبداع الشعري، لكن الشاعر يستخدمها بطريقة غير مألوفة، فيوسعها ويفصّل عناصرها ويختبر حدودها ويركّب بعضها مع بعض. ويكمن جانب مهم من قوة الاستعارة الشعرية في أنها تتيح استخدام مواردنا التصورية العادية بطرائق غير عادية، تتجاوز استعمالها التلقائي والمألوف، وتفتح أمام القارئ إمكانات جديدة للفهم والتأويل.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== القسم الخامس: اختبار الفهم التفاعلي ==================== -->
+    <section id="quiz" class="scroll-mt-24 space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-ivory-300 dark:border-navy-800 pb-5">
+        <div>
+          <span class="text-xs font-bold tracking-wide text-bronze-600 dark:text-bronze-300">القسم الخامس · تطبيق عملي وتقييم ذاتي</span>
+          <h2 class="font-amiri font-bold text-3xl sm:text-4xl text-navy-900 dark:text-ivory-50 mt-1">
+            اختبار الفهم التفاعلي
+          </h2>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="quiz-score-badge" class="px-4 py-2 rounded-xl bg-ivory-200/80 dark:bg-navy-900 border border-ivory-300 dark:border-navy-800 text-sm font-bold text-navy-900 dark:text-bronze-300">
+            النتيجة: 0 / 8
+          </span>
+          <button type="button" id="quiz-restart-btn" class="px-4 py-2 rounded-xl bg-navy-900 dark:bg-bronze-500 text-ivory-50 dark:text-navy-950 text-sm font-bold hover:opacity-90 transition-opacity">
+            إعادة الاختبار
+          </button>
+        </div>
+      </div>
+
+      <!-- شريط تقدم الاختبار -->
+      <div class="space-y-2">
+        <div class="flex justify-between text-xs font-semibold text-navy-800/70 dark:text-ivory-200/70">
+          <span id="quiz-progress-text">أجبت عن 0 من 8 أسئلة</span>
+          <span id="quiz-percent-text">0%</span>
+        </div>
+        <div class="w-full h-2.5 rounded-full bg-ivory-200 dark:bg-navy-900 overflow-hidden">
+          <div id="quiz-progress-bar" class="h-full bg-bronze-500 w-0 transition-all duration-300 rounded-full"></div>
+        </div>
+      </div>
+
+      <!-- حاوية الأسئلة -->
+      <div id="quiz-container" class="space-y-5"></div>
+
+      <!-- بطاقة النتيجة النهائية -->
+      <div id="quiz-final-card" class="hidden p-6 sm:p-8 rounded-3xl bg-navy-900 text-ivory-50 dark:bg-navy-800 border border-bronze-500/50 text-center space-y-4 shadow-lg">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-bronze-400/20 text-bronze-300 text-xs font-bold">اكتمل الاختبار</span>
+        <h3 id="quiz-final-title" class="font-amiri font-bold text-3xl">نتيجتك النهائية</h3>
+        <p id="quiz-final-message" class="text-sm sm:text-base text-ivory-200 max-w-xl mx-auto leading-7"></p>
+        <button type="button" id="quiz-final-retry" class="px-6 py-3 rounded-xl bg-bronze-500 hover:bg-bronze-400 text-navy-950 font-bold text-sm transition-colors">
+          إعادة المحاولة لتثبيت المفاهيم
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== القسم السادس: المصادر الأساسية ==================== -->
+    <section id="sources" class="scroll-mt-24 space-y-6">
+      <div class="border-b border-ivory-300 dark:border-navy-800 pb-5">
+        <span class="text-xs font-bold tracking-wide text-bronze-600 dark:text-bronze-300">القسم السادس · التوثيق العلمي</span>
+        <h2 class="font-amiri font-bold text-3xl sm:text-4xl text-navy-900 dark:text-ivory-50 mt-1">
+          المصادر الأساسية
+        </h2>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-5">
+        <!-- المصدر الأول -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-navy-900 border border-ivory-300 dark:border-navy-800 shadow-sm flex flex-col justify-between gap-4">
+          <div dir="ltr" class="text-left font-serif text-sm sm:text-base leading-7 text-navy-900 dark:text-ivory-100">
+            Lakoff, G., &amp; Turner, M. (1989). <em class="font-semibold text-bronze-700 dark:text-bronze-300">More Than Cool Reason: A Field Guide to Poetic Metaphor</em>. University of Chicago Press. Chapter 2, “The Power of Poetic Metaphor,” especially pp. 67–71.
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-ivory-200 dark:border-navy-800">
+            <span class="text-xs text-navy-800/60 dark:text-ivory-200/60">مرجع أساسي · الأنماط الأربعة</span>
+            <button type="button" data-copy="Lakoff, G., & Turner, M. (1989). More Than Cool Reason: A Field Guide to Poetic Metaphor. University of Chicago Press. Chapter 2, “The Power of Poetic Metaphor,” especially pp. 67–71." class="copy-cite-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-ivory-100 dark:bg-navy-800 hover:bg-bronze-400/20 text-navy-900 dark:text-ivory-100 transition-colors">
+              نسخ التوثيق
+            </button>
+          </div>
+        </div>
+
+        <!-- المصدر الثاني -->
+        <div class="p-6 rounded-2xl bg-white dark:bg-navy-900 border border-ivory-300 dark:border-navy-800 shadow-sm flex flex-col justify-between gap-4">
+          <div dir="ltr" class="text-left font-serif text-sm sm:text-base leading-7 text-navy-900 dark:text-ivory-100">
+            Kövecses, Z. (2010). <em class="font-semibold text-bronze-700 dark:text-bronze-300">Metaphor: A Practical Introduction</em> (2nd ed.). Oxford University Press. Chapter 4, “Metaphor in Literature,” pp. 49–59.
+          </div>
+          <div class="flex items-center justify-between pt-3 border-t border-ivory-200 dark:border-navy-800">
+            <span class="text-xs text-navy-800/60 dark:text-ivory-200/60">مرجع أساسي · الاستعارة في الأدب</span>
+            <button type="button" data-copy="Kövecses, Z. (2010). Metaphor: A Practical Introduction (2nd ed.). Oxford University Press. Chapter 4, “Metaphor in Literature,” pp. 49–59." class="copy-cite-btn px-3.5 py-1.5 rounded-lg text-xs font-bold bg-ivory-100 dark:bg-navy-800 hover:bg-bronze-400/20 text-navy-900 dark:text-ivory-100 transition-colors">
+              نسخ التوثيق
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== التذييل ==================== -->
+  <footer class="mt-16 border-t border-ivory-300 dark:border-navy-800 bg-ivory-100/70 dark:bg-navy-900/60 py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-navy-800/75 dark:text-ivory-200/70">
+      <div class="font-amiri font-bold text-lg text-navy-900 dark:text-ivory-50">
+        آليات إعادة تشكيل الاستعارات في الإبداع الشعري
+      </div>
+      <div class="text-xs sm:text-sm">
+        تطبيق تعليمي تفاعلي مبني على نظرية الاستعارة التصورية
+      </div>
+      <a href="#top" class="px-4 py-2 rounded-xl bg-white dark:bg-navy-800 border border-ivory-300 dark:border-navy-700 text-xs font-bold hover:border-bronze-400 transition-colors">
+        العودة إلى الأعلى ↑
+      </a>
+    </div>
+  </footer>
+
+  <!-- إشعار منبثق أنيق للنسخ (بديلاً عن alert) -->
+  <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-6 left-6 z-50 px-5 py-3 rounded-xl bg-navy-900 dark:bg-bronze-500 text-ivory-50 dark:text-navy-950 text-sm font-bold shadow-xl translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+    تم نسخ التوثيق بنجاح
+  </div>
+
+  <!-- ==================== المنطق التفاعلي (Pure JavaScript) ==================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      try {
+        /* -----------------------------------------------------------
+         * 1. إدارة الوضع الليلي والنهاري
+         * ----------------------------------------------------------- */
+        const htmlEl = document.documentElement;
+        const themeToggleBtn = document.getElementById('theme-toggle');
+
+        function applySavedTheme() {
+          try {
+            const saved = localStorage.getItem('metaphor_app_theme');
+            if (saved === 'dark') {
+              htmlEl.classList.add('dark');
+            } else if (saved === 'light') {
+              htmlEl.classList.remove('dark');
+            }
+          } catch (e) {
+            // تجاهل قيود التخزين المحلي في الإطارات المقيدة
+          }
+        }
+        applySavedTheme();
+
+        themeToggleBtn.addEventListener('click', function () {
+          const isDark = htmlEl.classList.toggle('dark');
+          try {
+            localStorage.setItem('metaphor_app_theme', isDark ? 'dark' : 'light');
+          } catch (e) {}
+        });
+
+        /* -----------------------------------------------------------
+         * 2. قائمة الجوال ومؤشر تقدم القراءة وتمييز القسم النشط
+         * ----------------------------------------------------------- */
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const progressBar = document.getElementById('reading-progress');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const sections = ['intro', 'patterns', 'lab', 'summary', 'quiz', 'sources'];
+
+        mobileMenuBtn.addEventListener('click', function () {
+          const isHidden = mobileMenu.classList.toggle('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+
+        document.querySelectorAll('.mobile-nav-link').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileMenu.classList.add('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        function updateScrollState() {
+          const scrollTop = window.scrollY || document.documentElement.scrollTop;
+          const docHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+          const percent = docHeight > 0 ? Math.min(100, Math.max(0, (scrollTop / docHeight) * 100)) : 0;
+          progressBar.style.width = percent + '%';
+
+          // تحديد القسم النشط في شريط التنقل
+          let currentId = 'intro';
+          sections.forEach(function (id) {
+            const el = document.getElementById(id);
+            if (el && scrollTop >= el.offsetTop - 160) {
+              currentId = id;
+            }
+          });
+
+          navLinks.forEach(function (link) {
+            const isActive = link.getAttribute('data-nav') === currentId;
+            link.classList.toggle('bg-bronze-400/20', isActive);
+            link.classList.toggle('text-bronze-700', isActive);
+            link.classList.toggle('dark:text-bronze-300', isActive);
+            link.classList.toggle('font-bold', isActive);
+          });
+        }
+        window.addEventListener('scroll', updateScrollState, { passive: true });
+        updateScrollState();
+
+        /* -----------------------------------------------------------
+         * 3. التمهيد: بطاقات الباحثين التفاعلية
+         * ----------------------------------------------------------- */
+        const scholarsData = {
+          dor: {
+            title: 'فيليز دور — الاستعارة بوصفها محرّكاً للعقول',
+            text: 'تقول فيليز دور إن الكتّاب ينقلون أفكارهم ومشاعرهم بالاستعارة ويحرّكون بها عقول القرّاء، وإن الشعراء أقدر الناس على الإفادة من هذه الوسيلة.'
+          },
+          mcgrath: {
+            title: 'ماكغراث — الاستعارة جوهر القصيدة وسرّ فرادتها',
+            text: 'يذهب ماكغراث أبعد؛ فأول ما يخطر له جواباً عن سؤال «ما الذي يجعل القصيدة قصيدة؟» هو الاستعارة؛ فبغيابها يصير الشعر كتاباً مفتوحاً، جميلاً ربما، لكن بلا غموض وبلا العامل الذي يمنحه فرادته.'
+          },
+          seminosteen: {
+            title: 'سيمينو وستين — الإبداع والثراء وتوسيع التجربة الإنسانية',
+            text: 'يسجّل سيمينو وستين أن أغلب الدارسين يعدّون الاستعارة الأدبية أكثر إبداعاً وجِدّة وثراءً وتعقيداً، وأحوج إلى التأويل، من نظيرتها في النصوص غير الأدبية، وأن الأدباء كثيراً ما يوسّعون بها مواردنا اللغوية والتصورية ويفتحون لنا زوايا جديدة لرؤية التجربة الإنسانية.'
+          }
+        };
+
+        const scholarCards = document.querySelectorAll('.scholar-card');
+        const scholarDetailTitle = document.getElementById('scholar-detail-title');
+        const scholarDetailText = document.getElementById('scholar-detail-text');
+
+        scholarCards.forEach(function (card) {
+          card.addEventListener('click', function () {
+            const key = card.getAttribute('data-scholar');
+            const data = scholarsData[key];
+            if (!data) return;
+
+            scholarCards.forEach(function (c) {
+              c.classList.remove('border-2', 'border-bronze-500', 'shadow-md', 'bg-white', 'dark:bg-navy-900');
+              c.classList.add('border', 'border-ivory-300', 'dark:border-navy-800', 'bg-white/80', 'dark:bg-navy-900/70', 'shadow-sm');
+            });
+
+            card.classList.remove('border', 'border-ivory-300', 'dark:border-navy-800', 'bg-white/80', 'dark:bg-navy-900/70', 'shadow-sm');
+            card.classList.add('border-2', 'border-bronze-500', 'shadow-md', 'bg-white', 'dark:bg-navy-900');
+
+            scholarDetailTitle.textContent = data.title;
+            scholarDetailText.textContent = data.text;
+          });
+        });
+
+        /* -----------------------------------------------------------
+         * 4. التمهيد: مبدّل المقارنة (التصور الكلاسيكي مقابل المعرفي)
+         * ----------------------------------------------------------- */
+        const paradigmBtns = document.querySelectorAll('.paradigm-btn');
+        const panelClassical = document.getElementById('panel-classical');
+        const panelCognitive = document.getElementById('panel-cognitive');
+
+        paradigmBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const view = btn.getAttribute('data-view');
+            paradigmBtns.forEach(function (b) {
+              b.className = 'paradigm-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-navy-800 dark:text-ivory-200 hover:text-navy-900 transition-all';
+            });
+            btn.className = 'paradigm-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-navy-900 text-ivory-50 dark:bg-bronze-500 dark:text-navy-950 transition-all';
+
+            if (view === 'both') {
+              panelClassical.classList.remove('hidden', 'md:col-span-12');
+              panelClassical.classList.add('md:col-span-5');
+              panelCognitive.classList.remove('hidden', 'md:col-span-12');
+              panelCognitive.classList.add('md:col-span-7');
+            } else if (view === 'classical') {
+              panelClassical.classList.remove('hidden', 'md:col-span-5');
+              panelClassical.classList.add('md:col-span-12');
+              panelCognitive.classList.add('hidden');
+            } else {
+              panelCognitive.classList.remove('hidden', 'md:col-span-7');
+              panelCognitive.classList.add('md:col-span-12');
+              panelClassical.classList.add('hidden');
+            }
+          });
+        });
+
+        /* -----------------------------------------------------------
+         * 5. تبويبات أنماط إعادة تشكيل الاستعارة الأربعة
+         * ----------------------------------------------------------- */
+        const patternTabs = document.querySelectorAll('.pattern-tab');
+        const patternPanels = document.querySelectorAll('.pattern-panel');
+
+        patternTabs.forEach(function (tab) {
+          tab.addEventListener('click', function () {
+            const target = tab.getAttribute('data-pattern');
+
+            patternTabs.forEach(function (t) {
+              t.setAttribute('aria-selected', 'false');
+              t.className = 'pattern-tab p-4 rounded-2xl border border-ivory-300 dark:border-navy-800 bg-white dark:bg-navy-900 text-navy-900 dark:text-ivory-100 hover:border-bronze-400 text-right shadow-sm transition-all';
+              const firstLabel = t.querySelector('div:first-child');
+              if (firstLabel) {
+                firstLabel.className = 'text-xs text-bronze-600 dark:text-bronze-300 font-semibold';
+              }
+            });
+
+            tab.setAttribute('aria-selected', 'true');
+            tab.className = 'pattern-tab p-4 rounded-2xl border-2 border-bronze-500 bg-navy-900 text-ivory-50 dark:bg-bronze-500 dark:text-navy-950 text-right shadow-md transition-all';
+            const activeLabel = tab.querySelector('div:first-child');
+            if (activeLabel) {
+              activeLabel.className = 'text-xs opacity-80 font-semibold';
+            }
+
+            patternPanels.forEach(function (p) {
+              p.classList.add('hidden');
+            });
+            const activePanel = document.getElementById('panel-' + target);
+            if (activePanel) {
+              activePanel.classList.remove('hidden');
+            }
+          });
+        });
+
+        /* -----------------------------------------------------------
+         * 6. تفاعل النمط الأول: التوسيع (هاملت — الموت نوم)
+         * ----------------------------------------------------------- */
+        let extendingActive = false;
+        const toggleExtendingBtn = document.getElementById('toggle-extending-btn');
+        const extendingBtnLabel = document.getElementById('extending-btn-label');
+        const sourceDreamItem = document.getElementById('source-dream-item');
+        const sourceDreamBadge = document.getElementById('source-dream-badge');
+        const targetDreamItem = document.getElementById('target-dream-item');
+        const targetDreamText = document.getElementById('target-dream-text');
+        const hamletHighlights = document.querySelectorAll('.hamlet-highlight');
+
+        toggleExtendingBtn.addEventListener('click', function () {
+          extendingActive = !extendingActive;
+
+          if (extendingActive) {
+            extendingBtnLabel.textContent = 'إخفاء التوسيع الشعري';
+            sourceDreamItem.className = 'px-3 py-2.5 rounded-lg border-2 border-bronze-500 bg-bronze-400/20 text-navy-900 dark:text-ivory-50 flex items-center justify-between transition-all duration-300 shadow-sm';
+            sourceDreamBadge.textContent = 'عنصر مُضاف شعرياً';
+            sourceDreamBadge.className = 'text-[11px] font-bold text-bronze-700 dark:text-bronze-300';
+
+            targetDreamItem.className = 'px-3 py-2.5 rounded-lg border-2 border-bronze-500 bg-bronze-400/20 text-navy-900 dark:text-ivory-50 font-bold transition-all duration-300 shadow-sm';
+            targetDreamText.textContent = 'ما قد يراه المرء من أحلام ورؤى مجهولة بعد الموت (توسيع شكسبير)';
+
+            hamletHighlights.forEach(function (el) {
+              el.classList.add('bg-bronze-400/35', 'dark:bg-bronze-500/40', 'font-bold', 'underline', 'decoration-bronze-600');
+            });
+          } else {
+            extendingBtnLabel.textContent = 'أضف التوسيع الشعري (+ الأحلام)';
+            sourceDreamItem.className = 'px-3 py-2.5 rounded-lg border-2 border-dashed border-ivory-300 dark:border-navy-700 text-navy-800/50 dark:text-ivory-200/45 flex items-center justify-between transition-all duration-300';
+            sourceDreamBadge.textContent = 'خارج المطابقة';
+            sourceDreamBadge.className = 'text-[11px] font-bold';
+
+            targetDreamItem.className = 'px-3 py-2.5 rounded-lg border-2 border-dashed border-ivory-300 dark:border-navy-700 text-navy-800/50 dark:text-ivory-200/45 transition-all duration-300';
+            targetDreamText.textContent = 'لا يوجد مقابل معتاد في التفكير اليومي...';
+
+            hamletHighlights.forEach(function (el) {
+              el.classList.remove('bg-bronze-400/35', 'dark:bg-bronze-500/40', 'font-bold', 'underline', 'decoration-bronze-600');
+            });
+          }
+        });
+
+        /* -----------------------------------------------------------
+         * 7. تفاعل النمط الثاني: التفصيل (أدريان ريتش — الأسيتيلين)
+         * ----------------------------------------------------------- */
+        const elabBtns = document.querySelectorAll('.elab-toggle-btn');
+        const elabSubstance = document.getElementById('elab-slot-substance');
+        const elabSubstanceDesc = document.getElementById('elab-slot-substance-desc');
+        const elabRelease = document.getElementById('elab-slot-release');
+        const elabReleaseDesc = document.getElementById('elab-slot-release-desc');
+        const elabCardSubstance = document.getElementById('elab-card-substance');
+        const elabCardRelease = document.getElementById('elab-card-release');
+        const elabPoemHls = document.querySelectorAll('.elab-poem-hl');
+
+        elabBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const mode = btn.getAttribute('data-elab');
+            elabBtns.forEach(function (b) {
+              b.className = 'elab-toggle-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-medium text-navy-800 dark:text-ivory-200 transition-all';
+            });
+            btn.className = 'elab-toggle-btn px-3.5 py-2 rounded-lg text-xs sm:text-sm font-bold bg-navy-900 text-ivory-50 dark:bg-bronze-500 dark:text-navy-950 transition-all';
+
+            if (mode === 'poetic') {
+              elabSubstance.textContent = 'الأسيتيلين الأبيض';
+              elabSubstanceDesc.textContent = 'مادة كيميائية غازية خطرة وسريعة الاشتعال (تحديد وتدقيق شعري).';
+              elabRelease.textContent = 'توجيه دقيق بلا جهد نحو العدو';
+              elabReleaseDesc.textContent = 'يُستبدل بالانفجار العشوائي توجيهُ المادة الخطرة بدقة نحو هدف الغضب.';
+
+              elabCardSubstance.classList.add('border-bronze-500', 'ring-1', 'ring-bronze-400');
+              elabCardRelease.classList.add('border-bronze-500', 'ring-1', 'ring-bronze-400');
+              elabPoemHls.forEach(function (el) {
+                el.classList.add('bg-bronze-400/35', 'dark:bg-bronze-500/40', 'font-bold');
+              });
+            } else {
+              elabSubstance.textContent = 'سائل حار / دم يغلي';
+              elabSubstanceDesc.textContent = 'مثل: «اضطرم غضباً» و«جعل دمه يغلي».';
+              elabRelease.textContent = 'انفجار غير موجّه';
+              elabReleaseDesc.textContent = 'فقدان السيطرة واندفاع عشوائي للغضب.';
+
+              elabCardSubstance.classList.remove('border-bronze-500', 'ring-1', 'ring-bronze-400');
+              elabCardRelease.classList.remove('border-bronze-500', 'ring-1', 'ring-bronze-400');
+              elabPoemHls.forEach(function (el) {
+                el.classList.remove('bg-bronze-400/35', 'dark:bg-bronze-500/40', 'font-bold');
+              });
+            }
+          });
+        });
+
+        /* -----------------------------------------------------------
+         * 8. تفاعل النمط الثالث: مساءلة الاستعارة (كاتولوس وعطيل)
+         * ----------------------------------------------------------- */
+        const qexBtns = document.querySelectorAll('.qex-btn');
+        const qexPanels = document.querySelectorAll('.qex-panel');
+
+        qexBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const target = btn.getAttribute('data-qex');
+            qexBtns.forEach(function (b) {
+              b.className = 'qex-btn px-5 py-2.5 rounded-xl font-semibold text-sm bg-ivory-100 dark:bg-navy-800 text-navy-900 dark:text-ivory-100 border border-ivory-300 dark:border-navy-700 hover:border-bronze-400 transition-all';
+            });
+            btn.className = 'qex-btn px-5 py-2.5 rounded-xl font-bold text-sm bg-navy-900 text-ivory-50 dark:bg-bronze-500 dark:text-navy-950 shadow-sm transition-all';
+
+            qexPanels.forEach(function (p) {
+              p.classList.add('hidden');
+            });
+            document.getElementById('qex-' + target).classList.remove('hidden');
+          });
+        });
+
+        let catullusHighlighted = false;
+        document.getElementById('catullus-reveal-btn').addEventListener('click', function () {
+          catullusHighlighted = !catullusHighlighted;
+          const line = document.getElementById('catullus-break-line');
+          const box = document.getElementById('catullus-limit-box');
+          line.classList.toggle('bg-rose-500/20', catullusHighlighted);
+          line.classList.toggle('text-rose-800', catullusHighlighted);
+          line.classList.toggle('dark:text-rose-300', catullusHighlighted);
+          line.classList.toggle('font-bold', catullusHighlighted);
+          box.classList.toggle('ring-2', catullusHighlighted);
+          box.classList.toggle('ring-rose-500', catullusHighlighted);
+          this.textContent = catullusHighlighted ? 'إلغاء التظليل' : 'اكشف نقطة القصور';
+        });
+
+        let othelloHighlighted = false;
+        document.getElementById('othello-reveal-btn').addEventListener('click', function () {
+          othelloHighlighted = !othelloHighlighted;
+          document.querySelectorAll('.othello-hl-1').forEach(function (el) {
+            el.classList.toggle('bg-amber-400/30', othelloHighlighted);
+            el.classList.toggle('font-bold', othelloHighlighted);
+          });
+          document.querySelectorAll('.othello-hl-2').forEach(function (el) {
+            el.classList.toggle('bg-rose-500/20', othelloHighlighted);
+            el.classList.toggle('font-bold', othelloHighlighted);
+          });
+          this.textContent = othelloHighlighted ? 'إلغاء التظليل' : 'أبرز التباين';
+        });
+
+        /* -----------------------------------------------------------
+         * 9. مختبر التحليل الشعري 1: قصيدة «استعارات» لسيلفيا بلاث (9 أسطر)
+         * ----------------------------------------------------------- */
+        const plathData = {
+          plants: {
+            title: 'الناس نباتات',
+            desc: 'يظهر في السطر الثالث: «بطيخة تمشي على ساقي نبتة رفيعتين» (بطيخة تمشي على ساقين)، حيث يُستثمر التشابه البصري والعضوي لتجسيد هيئة المرأة الحامل.'
+          },
+          animals: {
+            title: 'الناس حيوانات',
+            desc: 'يظهر في السطر الثاني: «أنا فيل، أنا منزل ثقيل» وفي السطر السابع: «أنا وسيلة، مسرح، بقرة حبلى» (فيل، بقرة حبلى / بقرة بعجل)، في تصوير لضخامة الجسد وثقل الحركة وامتلاء الحمل.'
+          },
+          fruits: {
+            title: 'الناس فواكه',
+            desc: 'يظهر في السطر الرابع: «آه أيتها الفاكهة الحمراء، يا أخشاب الأبنوس الرائعة!» (فاكهة حمراء)، للإشارة إلى النضج والامتلاء والجمال.'
+          },
+          journey: {
+            title: 'الحياة سفر',
+            desc: 'يظهر في السطر التاسع: «ركبت قطاراً لا نزول منه» (قطار مركوب، وليس ثمة نزول)، للتعبير عن حتمية المضي قدماً في هذه التجربة المصيرية دون إمكانية التراجع.'
+          }
+        };
+
+        const plathLines = document.querySelectorAll('.plath-line');
+        const plathBtns = document.querySelectorAll('.plath-btn');
+        const plathInfoTitle = document.getElementById('plath-info-title');
+        const plathInfoDesc = document.getElementById('plath-info-desc');
+        const plathAllKeys = ['plants', 'animals', 'fruits', 'journey'];
+        let plathShowAll = false;
+
+        function clearPlathPhraseHighlights() {
+          plathAllKeys.forEach(function (k) {
+            document.querySelectorAll('.plath-phrase-' + k).forEach(function (span) {
+              span.classList.remove('bg-bronze-500/30', 'dark:bg-bronze-400/35', 'underline', 'decoration-bronze-600', 'dark:decoration-bronze-300', 'font-bold');
+            });
+          });
+        }
+
+        function highlightPlathPhrases(key) {
+          document.querySelectorAll('.plath-phrase-' + key).forEach(function (span) {
+            span.classList.add('bg-bronze-500/30', 'dark:bg-bronze-400/35', 'underline', 'decoration-bronze-600', 'dark:decoration-bronze-300', 'font-bold');
+          });
+        }
+
+        function selectPlathMetaphor(key) {
+          plathShowAll = false;
+          const info = plathData[key];
+          if (!info) return;
+
+          clearPlathPhraseHighlights();
+          highlightPlathPhrases(key);
+
+          plathLines.forEach(function (line) {
+            const match = line.getAttribute('data-plath-key') === key;
+            line.classList.toggle('bg-bronze-400/20', match);
+            line.classList.toggle('dark:bg-bronze-500/25', match);
+            line.classList.toggle('ring-1', match);
+            line.classList.toggle('ring-bronze-500', match);
+          });
+
+          plathBtns.forEach(function (btn) {
+            const match = btn.getAttribute('data-plath-key') === key;
+            btn.classList.toggle('border-2', match);
+            btn.classList.toggle('border-bronze-500', match);
+            btn.classList.toggle('bg-bronze-400/15', match);
+          });
+
+          plathInfoTitle.textContent = 'الاستعارة التواضعية: ' + info.title;
+          plathInfoDesc.textContent = info.desc;
+        }
+
+        plathLines.forEach(function (line) {
+          line.addEventListener('click', function () {
+            selectPlathMetaphor(line.getAttribute('data-plath-key'));
+          });
+        });
+
+        plathBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectPlathMetaphor(btn.getAttribute('data-plath-key'));
+          });
+        });
+
+        document.getElementById('plath-reset-btn').addEventListener('click', function () {
+          plathShowAll = !plathShowAll;
+          clearPlathPhraseHighlights();
+
+          plathLines.forEach(function (line) {
+            line.classList.toggle('bg-bronze-400/20', plathShowAll);
+            line.classList.toggle('dark:bg-bronze-500/25', plathShowAll);
+            line.classList.remove('ring-1', 'ring-bronze-500');
+          });
+          plathBtns.forEach(function (btn) {
+            btn.classList.toggle('border-2', plathShowAll);
+            btn.classList.toggle('border-bronze-500', plathShowAll);
+            btn.classList.toggle('bg-bronze-400/15', plathShowAll);
+          });
+
+          if (plathShowAll) {
+            plathAllKeys.forEach(highlightPlathPhrases);
+            plathInfoTitle.textContent = 'جميع الاستعارات التواضعية الأربع مفعّلة معاً';
+            plathInfoDesc.textContent = 'تتضافر استعارات (الناس نباتات، الناس حيوانات: فيل وبقرة حبلى، الناس فواكه، الحياة سفر) عبر أسطر القصيدة التسعة لبناء صورة لغزية مركبة عن المرأة الحامل.';
+          } else {
+            plathInfoTitle.textContent = 'اختر استعارة أو سطراً شعرياً';
+            plathInfoDesc.textContent = 'ألّفت سيلفيا بلاث في قصيدتها المكوّنة من تسعة أسطر بين عدة استعارات تصورية تواضعية مألوفة لتصوير تجربة الحمل في هيئة لغز شعري مركب.';
+          }
+        });
+
+        /* -----------------------------------------------------------
+         * 10. مختبر التحليل الشعري 2: السوناتة الثالثة والسبعون لشكسبير
+         * ----------------------------------------------------------- */
+        const sonnetData = {
+          substance: {
+            ar: 'الضوء مادة',
+            en: 'LIGHT IS A SUBSTANCE',
+            examples: '«تسلّل النور من النافذة»، «خيوط من الضوء».',
+            role: 'يُتصوّر الشفق (الضوء) شيئاً مادياً يمكن أن يذوي وأن يُنتزع ويُؤخذ إلى مكان بعيد.',
+            lines: ['sonnet-line-1', 'sonnet-line-3']
+          },
+          actions: {
+            ar: 'الأحداث أعمال',
+            en: 'EVENTS ARE ACTIONS',
+            examples: '«اختطفه الموت»، «غيّر الزمن ملامحه»، «التهمت الحرب المدينة». فالموت والزمن والحرب أحداث، لكننا نتصورها فاعلين يقومون بأفعال.',
+            role: 'تتفعّل هذه الاستعارة حين يُتصور الموت حدثاً ناتجاً عن فعل يقوم به فاعل، هو «الليلة الظلماء» (الليل المظلم) التي تأخذ الشفق وتنتزعه وتطوي الجميع.',
+            lines: ['sonnet-line-3', 'sonnet-line-4']
+          },
+          possession: {
+            ar: 'الحياة امتلاك شيء نفيس',
+            en: 'LIFE IS A PRECIOUS POSSESSION',
+            examples: '«ضحى بأعز ما يملك، حياته»، «أضاع عمره سدى».',
+            role: 'يفعّل فعل الأخذ والانتزاع هذه الاستعارة، لأن الحياة تظهر بوصفها شيئاً نفيساً يمكن فقده أو سلبه من صاحبه.',
+            lines: ['sonnet-line-3']
+          },
+          day: {
+            ar: 'العمر يوم',
+            en: 'A LIFETIME IS A DAY',
+            examples: '«أشرقت شمس حياته»، «غربت شمس حياته».',
+            role: 'يتجلى في صورة الشفق الذي كان في ذلك اليوم ويذوي في الغرب مثل الشمس بعد الغروب، ويربط وصف الليلة بالظلماء (والليل بالأسود) بين العمر بوصفه يوماً والموت بوصفه ليلاً.',
+            lines: ['sonnet-line-1', 'sonnet-line-2']
+          },
+          light: {
+            ar: 'الحياة نور',
+            en: 'LIFE IS LIGHT',
+            examples: '«انطفأ نور حياته».',
+            role: 'يستدعي ظهور الليل استعارتي (الموت ليل) و(الحياة نور)؛ فالشفق/النور يمثل الحياة الباقية، وانتزاع الليلة الظلماء لهذا النور يمثل فقدانها.',
+            lines: ['sonnet-line-1', 'sonnet-line-2', 'sonnet-line-3']
+          }
+        };
+
+        const sonnetBtns = document.querySelectorAll('.sonnet-btn');
+        const sonnetLines = document.querySelectorAll('.sonnet-line');
+        const sonnetCardAr = document.getElementById('sonnet-card-ar');
+        const sonnetCardEn = document.getElementById('sonnet-card-en');
+        const sonnetCardExamples = document.getElementById('sonnet-card-examples');
+        const sonnetCardRole = document.getElementById('sonnet-card-role');
+
+        function activateSonnetMetaphor(key) {
+          const item = sonnetData[key];
+          if (!item) return;
+
+          sonnetBtns.forEach(function (b) {
+            const isMatch = b.getAttribute('data-sonnet') === key;
+            if (isMatch) {
+              b.className = 'sonnet-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-navy-900 text-ivory-50 dark:bg-bronze-500 dark:text-navy-950 transition-all';
+            } else {
+              b.className = 'sonnet-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-ivory-100 dark:bg-navy-800 text-navy-900 dark:text-ivory-100 border border-ivory-300 dark:border-navy-700 hover:border-bronze-400 transition-all';
+            }
+          });
+
+          sonnetCardAr.textContent = item.ar;
+          sonnetCardEn.textContent = item.en;
+          sonnetCardExamples.textContent = item.examples;
+          sonnetCardRole.textContent = item.role;
+
+          sonnetLines.forEach(function (line) {
+            const highlight = item.lines.indexOf(line.id) !== -1;
+            line.classList.toggle('bg-bronze-400/30', highlight);
+            line.classList.toggle('dark:bg-bronze-500/35', highlight);
+            line.classList.toggle('font-bold', highlight);
+          });
+        }
+
+        sonnetBtns.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            activateSonnetMetaphor(btn.getAttribute('data-sonnet'));
+          });
+        });
+        activateSonnetMetaphor('substance');
+
+        /* -----------------------------------------------------------
+         * 11. اختبار الفهم التفاعلي (8 أسئلة مستمدة حصراً من الدرس)
+         * ----------------------------------------------------------- */
+        const quizQuestions = [
+          {
+            q: '1. كيف تنظر نظرية الاستعارة التصورية (لايكوف وتورنر) إلى العلاقة بين لغة كبار الشعراء والتفكير اليومي العادي؟',
+            options: [
+              'الشعراء يستعملون لغة استثنائية نخبوية منفصلة تماماً عن أدوات التفكير اليومي.',
+              'الشعراء يستعملون الأدوات التصورية نفسها التي نستعملها نحن، والفرق في الموهبة والمهارة المكتسبة.',
+              'وظيفة الاستعارة في الشعر تقتصر على التزيين والزخرف البلاغي دون أثر معرفي.',
+              'اللغة اليومية تستمد جميع استعاراتها من الأدب بوصفه المصدر الحقيقي الوحيد للاستعارات.'
+            ],
+            correct: 1,
+            explanation: 'يرى لايكوف وتورنر أن كبار الشعراء يستعملون الأدوات نفسها التي نستعملها نحن، والفرق في الموهبة والمهارة المكتسبة بطول الاهتمام والدراسة والممارسة، وأن فهم الإبداع الشعري يمر أولاً بفهم طرائق تفكيرنا العادية.'
+          },
+          {
+            q: '2. ما المشكلة الرئيسية في البحوث المبكرة حول الاستعارة قبل أواخر السبعينيات بحسب ما يذكّر به لايكوف؟',
+            options: [
+              'انشغالها المفرط بدراسة الشعر القديم وإهمال الشعر الحديث.',
+              'حصر مفهوم الاستعارة في الاستعارة الجديدة وحدها وتغييب إسهام النسق الضخم للاستعارات الوضعية في تأويلها.',
+              'اعتمادها الكلي على تحليل النصوص العلمية دون الأدبية.',
+              'إنكارها التام لإمكانية ابتكار استعارات جديدة في النصوص الشعرية.'
+            ],
+            correct: 1,
+            explanation: 'يذكّر لايكوف بأن الاستعارة ظلت حتى أواخر السبعينيات تعني الاستعارة الجديدة وحدها، فغابت دراسة النسق الضخم للاستعارات الوضعية مع أنه نشط باستمرار ويُستعمل إلى أقصى حد في فهم الاستعارة الجديدة.'
+          },
+          {
+            q: '3. لماذا يُعدّ تساؤل هاملت عن «الأحلام التي قد تأتي في نوم الموت» مثالاً على نمط التوسيع (Extending)؟',
+            options: [
+              'لأن شكسبير كرّر استعارة «الموت نوم» في عدة أبيات متتالية.',
+              'لأنه رفض استعارة «الموت نوم» وأثبت بطلانها التام.',
+              'لأنه أضاف عنصراً تصورياً جديداً (الأحلام) إلى المجال المصدر (النوم) لم يكن داخلاً في المطابقة المعتادة.',
+              'لأنه ملأ خانة موجودة مسبقاً بمادة كيميائية دقيقة.'
+            ],
+            correct: 2,
+            explanation: 'التوسيع لا يعني مجرد الإطالة أو التكرار، بل إدخال عنصر تصوري جديد إلى المجال المصدر (الأحلام في مجال النوم) وتوظيفه في فهم المجال الهدف (الموت).'
+          },
+          {
+            q: '4. وفق تحليل كوفيتش لقصيدة «ظاهراتية الغضب» لأدريان ريتش، كيف تحقّق نمط التفصيل (Elaborating)؟',
+            options: [
+              'بتحديد السائل الحار بدقة بوصفه «الأسيتيلين الأبيض» واستبدال الانفجار العشوائي بالتوجيه الدقيق نحو العدو.',
+              'بإضافة استعارة جديدة هي «الغضب سفر طويل».',
+              'بمساءلة إمكانية الشعور بالغضب ونفي وجوده النفسي.',
+              'بجمع خمس استعارات متباينة في جملة واحدة.'
+            ],
+            correct: 0,
+            explanation: 'في التفصيل لا نضيف مجالاً جديداً بالضرورة، بل نملأ الخانات الموجودة في مخطط «الغضب سائل حار في وعاء» بخصائص غير مألوفة (الأسيتيلين الغازي سريع الاشتعال، وتوجيهه بدقة نحو الهدف).'
+          },
+          {
+            q: '5. ما الملاحظة المنهجية التي ينبّه إليها لايكوف وتورنر عند الحديث عن توسيع الشاعر للاستعارة أو تفصيله لمخططها؟',
+            options: [
+              'يجب أن تكون كل عملية توسيع أو تفصيل قراراً واعياً ومقصوداً اتخذه الشاعر مسبقاً.',
+              'هذا الوصف يشمل أيضاً ما يقوم به القراء أثناء التأويل، ولا يشترط أن تكون جميع العمليات قرارات واعية مسبقاً لدى الشاعر.',
+              'القراء لا دور لهم في استكمال العلاقات التصورية التي يوحي بها النص.',
+              'التفصيل والتوسيع عمليتان مقتصرتان على النقد الأكاديمي دون القارئ العادي.'
+            ],
+            correct: 1,
+            explanation: 'يؤكد لايكوف وتورنر أن وصف الشاعر بالتفصيل أو التوسيع يصف أيضاً ما يقوم به القراء أثناء التأويل حين يستكملون العناصر والعلاقات، ولا يشترط أن تكون جميع هذه العمليات قرارات واعية مسبقاً.'
+          },
+          {
+            q: '6. أين تكمن نقطة «مساءلة الاستعارة» في أبيات كاتولوس («في ليل ليس له صباح») وفي مونولوج عطيل أمام المصباح؟',
+            options: [
+              'في الكشف عن حدود الاستعارة وقصورها: فالليل يعقبه نهار والمصباح يُعاد إشعاله، أما الموت فلا عودة للحياة بعده.',
+              'في إثبات أن الليل والمصباح يتطابقان تماماً مع الحياة والموت في كل الخصائص.',
+              'في استبدال السائل الحار بمادة كيميائية متفجرة.',
+              'في تشبيه الإنسان بالنباتات والفواكه في آنٍ واحد.'
+            ],
+            correct: 0,
+            explanation: 'تُظهر المساءلة حدود الاستعارة حين تعجز عن تفسير جانب جوهري من التجربة: فالنور المادي والنهار قابلان للعودة والإشعال، بخلاف الحياة الإنسانية التي يستحيل استرجاعها بعد الموت.'
+          },
+          {
+            q: '7. ما المعيار الذي يميّز «التركيب» (Composing) عن مجرد وجود استعارات متعددة في نص واحد؟',
+            options: [
+              'أن يتجاوز عدد الاستعارات في القصيدة عشر استعارات.',
+              'أن تتفاعل الاستعارات على المستوى التصوري بحيث يسهم بعضها في تحديد دلالة بعضها الآخر لإنتاج معنى مركب.',
+              'أن ترد كل استعارة في مقطع مستقل تماماً عن الاستعارات الأخرى.',
+              'أن تكون جميع الاستعارات في النص مبتكرة من خارج اللغة اليومية.'
+            ],
+            correct: 1,
+            explanation: 'ليس كل نص متعدد الاستعارات مركباً؛ فالتركيب يتحقق عندما تتفاعل الاستعارات تصوريّاً ويسهم بعضها في تحديد دلالة بعضها الآخر لإنتاج معنى أكثر ثراءً وتعقيداً.'
+          },
+          {
+            q: '8. في السوناتة الثالثة والسبعين لشكسبير، ما الاستعارتان اللتان يفعّلهما فعل «انتزاع الليلة الظلماء للشفق» تحديداً؟',
+            options: [
+              '«الناس نباتات» و«الناس فواكه».',
+              '«الموت نوم» و«الغضب سائل حار في وعاء».',
+              '«الحياة امتلاك شيء نفيس» و«الأحداث أعمال».',
+              '«الحياة سفر» و«الناس حيوانات».'
+            ],
+            correct: 2,
+            explanation: 'يفعّل فعل الانتزاع استعارة «الحياة امتلاك شيء نفيس» (لأن الحياة تظهر شيئاً يمكن سلبه وفقده)، كما يفعّل استعارة «الأحداث أعمال» (لأن الموت يُتصور فعلاً يقوم به فاعل هو الليلة الظلماء / الليل المظلم).'
+          }
+        ];
+
+        const quizContainer = document.getElementById('quiz-container');
+        const quizScoreBadge = document.getElementById('quiz-score-badge');
+        const quizProgressText = document.getElementById('quiz-progress-text');
+        const quizPercentText = document.getElementById('quiz-percent-text');
+        const quizProgressBar = document.getElementById('quiz-progress-bar');
+        const quizFinalCard = document.getElementById('quiz-final-card');
+        const quizFinalTitle = document.getElementById('quiz-final-title');
+        const quizFinalMessage = document.getElementById('quiz-final-message');
+
+        let answeredCount = 0;
+        let correctCount = 0;
+
+        function renderQuiz() {
+          answeredCount = 0;
+          correctCount = 0;
+          quizFinalCard.classList.add('hidden');
+          updateQuizStats();
+          quizContainer.innerHTML = '';
+
+          quizQuestions.forEach(function (item) {
+            const card = document.createElement('div');
+            card.className = 'p-5 sm:p-6 rounded-2xl bg-white dark:bg-navy-900 border border-ivory-300 dark:border-navy-800 shadow-sm space-y-4';
+            card.dataset.answered = 'false';
+
+            const questionTitle = document.createElement('h3');
+            questionTitle.className = 'font-bold text-base sm:text-lg text-navy-900 dark:text-ivory-50 leading-8';
+            questionTitle.textContent = item.q;
+            card.appendChild(questionTitle);
+
+            const optionsGrid = document.createElement('div');
+            optionsGrid.className = 'grid gap-2.5';
+
+            const feedbackBox = document.createElement('div');
+            feedbackBox.className = 'hidden p-4 rounded-xl text-sm leading-7';
+
+            item.options.forEach(function (optText, optIndex) {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'quiz-opt-btn text-right w-full p-3.5 rounded-xl border border-ivory-300 dark:border-navy-700 bg-ivory-50/70 dark:bg-navy-950/60 hover:border-bronze-400 text-sm sm:text-base text-navy-900 dark:text-ivory-100 transition-all flex items-start gap-3';
+
+              const letterSpan = document.createElement('span');
+              letterSpan.className = 'w-6 h-6 rounded-md bg-ivory-200 dark:bg-navy-800 text-navy-800 dark:text-ivory-200 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5';
+              letterSpan.textContent = ['أ', 'ب', 'ج', 'د'][optIndex];
+
+              const textSpan = document.createElement('span');
+              textSpan.textContent = optText;
+
+              btn.appendChild(letterSpan);
+              btn.appendChild(textSpan);
+
+              btn.addEventListener('click', function () {
+                if (card.dataset.answered === 'true') return;
+                card.dataset.answered = 'true';
+                answeredCount++;
+
+                const isRight = optIndex === item.correct;
+                if (isRight) {
+                  correctCount++;
+                }
+
+                // تعطيل وتلوين الخيارات
+                const siblingBtns = optionsGrid.querySelectorAll('button');
+                siblingBtns.forEach(function (b, idx) {
+                  b.disabled = true;
+                  b.classList.remove('hover:border-bronze-400');
+                  if (idx === item.correct) {
+                    b.className = 'text-right w-full p-3.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 dark:bg-emerald-950/40 text-sm sm:text-base text-emerald-950 dark:text-emerald-100 font-semibold flex items-start gap-3';
+                  } else if (idx === optIndex && !isRight) {
+                    b.className = 'text-right w-full p-3.5 rounded-xl border-2 border-rose-600 bg-rose-50 dark:bg-rose-950/40 text-sm sm:text-base text-rose-950 dark:text-rose-100 flex items-start gap-3';
+                  } else {
+                    b.classList.add('opacity-60');
+                  }
+                });
+
+                // عرض التغذية الراجعة الفورية
+                feedbackBox.classList.remove('hidden');
+                if (isRight) {
+                  feedbackBox.className = 'p-4 rounded-xl text-sm leading-7 bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-300 dark:border-emerald-800 text-emerald-950 dark:text-emerald-100';
+                  feedbackBox.innerHTML = '<strong class="block mb-1">إجابة صحيحة ✓</strong>' + item.explanation;
+                } else {
+                  feedbackBox.className = 'p-4 rounded-xl text-sm leading-7 bg-rose-50 dark:bg-rose-950/35 border border-rose-300 dark:border-rose-800 text-rose-950 dark:text-rose-100';
+                  feedbackBox.innerHTML = '<strong class="block mb-1">إجابة غير دقيقة ✕</strong>' + item.explanation;
+                }
+
+                updateQuizStats();
+              });
+
+              optionsGrid.appendChild(btn);
+            });
+
+            card.appendChild(optionsGrid);
+            card.appendChild(feedbackBox);
+            quizContainer.appendChild(card);
+          });
+        }
+
+        function updateQuizStats() {
+          const total = quizQuestions.length;
+          const pct = Math.round((answeredCount / total) * 100);
+          quizScoreBadge.textContent = 'النتيجة: ' + correctCount + ' / ' + total;
+          quizProgressText.textContent = 'أجبت عن ' + answeredCount + ' من ' + total + ' أسئلة';
+          quizPercentText.textContent = pct + '%';
+          quizProgressBar.style.width = pct + '%';
+
+          if (answeredCount === total) {
+            quizFinalCard.classList.remove('hidden');
+            quizFinalTitle.textContent = 'حصلت على ' + correctCount + ' من ' + total;
+            if (correctCount === total) {
+              quizFinalMessage.textContent = 'إتقان متميز! لقد استوعبت بدقة نظرية الاستعارة التصورية والتمييزات المنهجية بين أنماط التوسيع والتفصيل والمساءلة والتركيب.';
+            } else if (correctCount >= 6) {
+              quizFinalMessage.textContent = 'أداء رائع وفهم متين لأغلب مفاهيم الدرس وأمثلته الشعرية. يمكنك مراجعة الشروح أعلاه للوصول إلى الدرجة الكاملة.';
+            } else {
+              quizFinalMessage.textContent = 'بداية جيدة! ننصحك بمراجعة جدول المقارنة ومختبر التحليل الشعري ثم إعادة المحاولة لتثبيت الفوارق الدقيقة بين الأنماط الأربعة.';
+            }
+          }
+        }
+
+        document.getElementById('quiz-restart-btn').addEventListener('click', renderQuiz);
+        document.getElementById('quiz-final-retry').addEventListener('click', function () {
+          renderQuiz();
+          document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+        });
+        renderQuiz();
+
+        /* -----------------------------------------------------------
+         * 12. نسخ التوثيق الأكاديمي بأمان (مع إشعار Toast)
+         * ----------------------------------------------------------- */
+        const toastEl = document.getElementById('toast-notification');
+        let toastTimer = null;
+
+        function showToast(msg) {
+          toastEl.textContent = msg;
+          toastEl.classList.remove('translate-y-20', 'opacity-0');
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            toastEl.classList.add('translate-y-20', 'opacity-0');
+          }, 2600);
+        }
+
+        function copyTextFallback(text) {
+          const textarea = document.createElement('textarea');
+          textarea.value = text;
+          textarea.style.position = 'fixed';
+          textarea.style.opacity = '0';
+          document.body.appendChild(textarea);
+          textarea.select();
+          try {
+            document.execCommand('copy');
+            showToast('تم نسخ التوثيق العلمي إلى الحافظة');
+          } catch (err) {
+            showToast('تعذّر النسخ التلقائي، يمكنك تحديد النص ونسخه يدوياً');
+          }
+          document.body.removeChild(textarea);
+        }
+
+        document.querySelectorAll('.copy-cite-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const text = btn.getAttribute('data-copy');
+            if (text) copyTextFallback(text);
+          });
+        });
+
+      } catch (error) {
+        console.error('حدث خطأ أثناء تهيئة التطبيق:', error);
+      }
+    });
+  </script>
+</body>
+</html>
